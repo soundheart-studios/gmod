@@ -71,7 +71,8 @@
     "land-person": "node --test test/land-person.test.mjs",
     "commit-without-forge": "node --test test/commit-without-forge.test.mjs",
     "shell-writes-noticed": "node --test test/shell-writes-noticed.test.mjs",
-    "bootstrap-and-scope": "node --test test/bootstrap-and-scope.test.mjs"
+    "bootstrap-and-scope": "node --test test/bootstrap-and-scope.test.mjs",
+    "sync-cost": "node --test test/sync-cost.test.mjs"
   },
   "jobs": [
     {
@@ -2241,6 +2242,32 @@
       "after": [
         "shell-writes-noticed"
       ]
+    },
+    {
+      "id": "sync-cost",
+      "phase": "lean-sync",
+      "goal": "Make each gmod sync start a few git processes",
+      "brief": "Measured in ~/code/spikes/2026-11-27-gmod-pando-scale (RESULTS.md): one states(sync) starts 28 git processes, 17 of them for-each-ref, because lib/shared.mjs lists each shared ref family (proposal, adr-drafts/, runs/, requests/, resolved/) separately before and after the fetch in syncClaims, and git runs auto maintenance after every gmod fetch. That is ~0.7 s fixed per sync and dominates gmod's cost under load. List refs/gmod/ and refs/gmod-origin/ once each per sync (one for-each-ref, split in memory) and pass -c maintenance.auto=false on gmod's own fetches. Behaviour must not change: what is fetched, reconciled and published stays the same, and the existing shared-ref tests keep passing. Not in scope: leases, a coordination service, fetching less often.",
+      "files": [
+        "lib/shared.mjs",
+        "lib/core.mjs"
+      ],
+      "tests": [
+        "test/sync-cost.test.mjs"
+      ],
+      "done_when": [
+        {
+          "text": "one sync in a repository with an origin and records under every shared ref family starts at most 8 git processes",
+          "check": "sync-cost"
+        },
+        {
+          "text": "gmod's own fetches don't run git's auto maintenance",
+          "check": "sync-cost"
+        }
+      ],
+      "after": [
+        "foreign-subjects"
+      ]
     }
   ],
   "phases": [
@@ -2401,6 +2428,11 @@
       "after": [
         "trust-split"
       ]
+    },
+    {
+      "id": "lean-sync",
+      "title": "Lean sync",
+      "outcome": "A gmod sync costs a handful of git processes, however many shared refs a repository holds."
     }
   ]
 }
