@@ -72,7 +72,8 @@
     "commit-without-forge": "node --test test/commit-without-forge.test.mjs",
     "shell-writes-noticed": "node --test test/shell-writes-noticed.test.mjs",
     "bootstrap-and-scope": "node --test test/bootstrap-and-scope.test.mjs",
-    "sync-cost": "node --test test/sync-cost.test.mjs"
+    "sync-cost": "node --test test/sync-cost.test.mjs",
+    "sign-in-token": "node --test test/sign-in-token.test.mjs"
   },
   "jobs": [
     {
@@ -2268,6 +2269,39 @@
       "after": [
         "foreign-subjects"
       ]
+    },
+    {
+      "id": "sign-in-token-opt-in",
+      "phase": "sign-in-agents",
+      "goal": "Let a repository opt in to sign-in tokens for agents",
+      "brief": "Today a Claude sign-in token (sk-ant-oat…, from claude setup-token) as GMOD_AGENT_KEY is always refused: runAgent in lib/agent.mjs, ci/action.mjs, ci/gitlab.mjs and gmod ci secret (lib/ci.mjs setSecret). Add an opt-in: the action input allow-sign-in-token (action.yml, passed as GMOD_ALLOW_SIGN_IN_TOKEN) on GitHub and Gitea, the GMOD_ALLOW_SIGN_IN_TOKEN variable in the committed .gitlab-ci.yml on GitLab, and --allow-sign-in-token on gmod ci secret. With it, the agent gets the token as CLAUDE_CODE_OAUTH_TOKEN, never as ANTHROPIC_API_KEY, and the run's log says it ran on a sign-in token. Without it, everything is refused exactly as now. Document it in docs/agents.md and docs/setup.md, including the trade-offs (shared usage limits with the person, no per-run cost). Not here: gmod setup writing the input, budgets, the factory.",
+      "files": [
+        "lib/agent.mjs",
+        "lib/ci.mjs",
+        "ci/action.mjs",
+        "ci/gitlab.mjs",
+        "action.yml",
+        "bin/gmod.mjs",
+        "docs/agents.md",
+        "docs/setup.md"
+      ],
+      "tests": [
+        "test/sign-in-token.test.mjs"
+      ],
+      "done_when": [
+        {
+          "text": "without the opt-in a sign-in token is refused as today by runAgent, the GitHub action, the GitLab job and gmod ci secret",
+          "check": "sign-in-token"
+        },
+        {
+          "text": "with the opt-in an agent runs with the token as CLAUDE_CODE_OAUTH_TOKEN and no ANTHROPIC_API_KEY, and its log says it ran on a sign-in token",
+          "check": "sign-in-token"
+        },
+        {
+          "text": "gmod ci secret GMOD_AGENT_KEY --allow-sign-in-token stores a sign-in token, and an API key still goes in as ANTHROPIC_API_KEY either way",
+          "check": "sign-in-token"
+        }
+      ]
     }
   ],
   "phases": [
@@ -2433,6 +2467,11 @@
       "id": "lean-sync",
       "title": "Lean sync",
       "outcome": "A gmod sync costs a handful of git processes, however many shared refs a repository holds."
+    },
+    {
+      "id": "sign-in-agents",
+      "title": "Agents on a subscription",
+      "outcome": "A repository can choose, in its committed CI settings, to let agents in CI run on a Claude sign-in token; without that choice it is refused as today."
     }
   ]
 }
