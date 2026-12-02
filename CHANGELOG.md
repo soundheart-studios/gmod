@@ -2,6 +2,17 @@
 
 What each gmod release changes for you, with the details underneath.
 
+## 1.10.0 — 2026-12-02
+
+Agents in CI can run on a Claude sign-in token (`claude setup-token`) when a repository chooses to, in its committed CI configuration. Without that choice nothing changes: the token is refused as before. The decision and its rules are [ADR 0004](docs/adr/0004-agents-run-on-a-sign-in-token-only-by-a-repository-s-committ.md). The protocol is still v1: only an input and a flag were added.
+
+### Agents on a subscription
+
+- **`allow-sign-in-token: true` on the gmod action** (GitHub and Gitea) lets agents run on a sign-in token given as `agent-key`. On GitLab it's `GMOD_ALLOW_SIGN_IN_TOKEN: "true"` under `variables:` in the committed `.gitlab-ci.yml`; a project variable alone doesn't count. (#120)
+- **The token reaches Claude Code as `CLAUDE_CODE_OAUTH_TOKEN`**, with no `ANTHROPIC_API_KEY` beside it, even when CI carries the reviewer's key. Every run on one says so in its log. (#120)
+- **`gmod ci secret GMOD_AGENT_KEY --allow-sign-in-token`** stores a sign-in token; without the flag it's still refused. (#120)
+- **Know the trade-off:** such agents share that person's usage limits and account, and what each run costs can't be counted. [docs/agents.md](docs/agents.md#on-a-claude-sign-in-token-instead) says how to turn it on. (#120)
+
 ## 1.9.0 — 2026-11-16
 
 gmod works in OpenAI's Codex as well as in Claude Code: the agent claims a job, stays in its files, proves it red then green and commits, under the same rules and in the same words. Codex has no pane, so you see the plan as text with `gmod board` and decide in a terminal of your own with `gmod watch` or `gmod decide`. How to install it and trust the hooks is in [docs/codex.md](docs/codex.md). The protocol is still v1: only fields and commands were added.
