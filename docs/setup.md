@@ -48,7 +48,7 @@ Upgrading gmod on your machine takes three steps:
 
 Nothing lands without passing the gate, whoever wrote it. Agents' pull requests get the same gate and review as a person's. Without agents, the work happens on your machine with `/gmod:work`, on your own Claude login.
 
-Claude sign-in tokens (`claude setup-token`, `sk-ant-oat…`) are never used in CI: `gmod ci secret` won't store one as `GMOD_AGENT_KEY`, and the action and GitLab jobs run no agents on one.
+Claude sign-in tokens (`claude setup-token`, `sk-ant-oat…`) aren't used in CI unless the repository opts in: `gmod ci secret` stores one as `GMOD_AGENT_KEY` only with `--allow-sign-in-token`, and the action and GitLab jobs run agents on one only with `allow-sign-in-token: true` in the workflow, or `GMOD_ALLOW_SIGN_IN_TOKEN: "true"` in the committed `.gitlab-ci.yml`. See [agents on a sign-in token](agents.md#on-a-claude-sign-in-token-instead).
 
 How you control agents in CI:
 

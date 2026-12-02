@@ -22,8 +22,10 @@ import { JOB } from '../lib/gitlab.mjs';
 import * as agents from '../lib/agent.mjs';
 
 const env = process.env;
-// An agent key: an Anthropic API key. A sign-in token is refused: no agents.
-const agentKey = agents.isSignInToken(env.GMOD_AGENT_KEY) ? (console.log(`gmod: ${agents.SIGN_IN_TOKEN}; no agents run`), '') : env.GMOD_AGENT_KEY || '';
+// An agent key: an Anthropic API key, or a sign-in token when the committed
+// .gitlab-ci.yml sets GMOD_ALLOW_SIGN_IN_TOKEN (ADR 0004); otherwise no agents.
+const allowSignIn = agents.gitlabOptedIn(core.repoRoot(env.CI_PROJECT_DIR || process.cwd()), env);
+const agentKey = agents.agentKeyFrom(env.GMOD_AGENT_KEY, allowSignIn);
 const home = env.GMOD_HOME;
 const token = env.GMOD_GITLAB_TOKEN;
 const api = `${env.CI_API_V4_URL}/projects/${env.CI_PROJECT_ID}`;
@@ -157,7 +159,7 @@ if (what === 'fix') {
   const reports = list.filter(n => /^<!-- gmod-(gate|review) -->/.test(n.body ?? '')).map(n => n.body.replace(/^<!-- [^>]+ -->\n/, ''));
   git(['checkout', '-q', '--detach', env.CI_COMMIT_SHA]);
   const before = (await call('GET', `/merge_requests/${iid}`)).json?.sha;
-  const r = agents.runAgent({ root, home, key: agentKey, version: env.GMOD_CLAUDE_VERSION || 'latest', env: { GITLAB_TOKEN: token, GMOD_TOKEN: token }, prompt: agents.fixPrompt({ job, number: iid, reports }) });
+  const r = agents.runAgent({ root, home, key: agentKey, allowSignIn, version: env.GMOD_CLAUDE_VERSION || 'latest', env: { GITLAB_TOKEN: token, GMOD_TOKEN: token }, prompt: agents.fixPrompt({ job, number: iid, reports }) });
   const after = (await call('GET', `/merge_requests/${iid}`)).json?.sha;
   if (after && after !== before) console.log(`gmod: the agent pushed a fix to !${iid}; its new pipeline decides`);
   else await call('POST', `/merge_requests/${iid}/notes`, { body: `gmod: the agent couldn't fix it:\n\n> ${r.said.split('\n').slice(-6).join('\n> ') || '(it said nothing)'}` });
@@ -322,7 +324,7 @@ if (agentKey && AGENTS > 0) {
   console.log(`agents: ${ready.length} job(s) ready, ${held} with agents`);
   if (ready.length && held < AGENTS) {
     git(['checkout', '-q', '--detach', sha]);
-    const r = agents.runAgent({ root, home, key: agentKey, version: env.GMOD_CLAUDE_VERSION || 'latest', env: { GITLAB_TOKEN: token, GMOD_TOKEN: token } });
+    const r = agents.runAgent({ root, home, key: agentKey, allowSignIn, version: env.GMOD_CLAUDE_VERSION || 'latest', env: { GITLAB_TOKEN: token, GMOD_TOKEN: token } });
     const open2 = await call('GET', '/merge_requests?state=opened&per_page=100');
     for (const job of r.claimed) {
       const mr = (open2.ok ? open2.json ?? [] : []).find(m => m.source_branch === `gmod/${job}`);

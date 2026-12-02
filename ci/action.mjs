@@ -83,8 +83,10 @@ const sleep = ms => new Promise(ok => setTimeout(ok, ms));
     if (!have.split('\n').includes(line)) appendFileSync(exclude, `${have && !have.endsWith('\n') ? '\n' : ''}${line}\n`);
   }
 }
-// An agent key: an Anthropic API key. A sign-in token is refused: no agents.
-const agentKey = agents.isSignInToken(process.env.GMOD_AGENT_KEY) ? (console.log(`gmod: ${agents.SIGN_IN_TOKEN}; no agents run`), '') : process.env.GMOD_AGENT_KEY || '';
+// An agent key: an Anthropic API key, or a sign-in token when the workflow's
+// allow-sign-in-token input opts in (ADR 0004); otherwise no agents.
+const allowSignIn = agents.optedIn(process.env.GMOD_ALLOW_SIGN_IN_TOKEN);
+const agentKey = agents.agentKeyFrom(process.env.GMOD_AGENT_KEY, allowSignIn);
 const AGENTS = Math.max(0, Number(process.env.GMOD_AGENTS || 1));
 
 async function gh(method, path, body, as = token) {
@@ -223,7 +225,7 @@ async function work() {
   git('config', 'user.name', agents.AGENT.name);
   git('config', 'user.email', agents.AGENT.email);
   if (await openFinished(root)) return 0;
-  const r = agents.runAgent({ root, home, key: agentKey, version: process.env.GMOD_CLAUDE_VERSION || 'latest', turns: process.env.GMOD_AGENT_TURNS || '60', env: { ...prEnv(), GMOD_TOKEN: forgeToken || token } });
+  const r = agents.runAgent({ root, home, key: agentKey, allowSignIn, version: process.env.GMOD_CLAUDE_VERSION || 'latest', turns: process.env.GMOD_AGENT_TURNS || '60', env: { ...prEnv(), GMOD_TOKEN: forgeToken || token } });
   const open = await gh('GET', gitea ? '/pulls?state=open&limit=50' : '/pulls?state=open&per_page=100');
   let started = 0;
   for (const job of r.claimed) {
@@ -305,7 +307,7 @@ async function fix(number, request) {
   const reports = comments.filter(c => /^<!-- gmod-(gate|review) -->/.test(c.body ?? '')).map(c => c.body.replace(/^<!-- [^>]+ -->\n/, ''));
   const root = core.repoRoot();
   const r = agents.runAgent({
-    root, home, key: agentKey, version: process.env.GMOD_CLAUDE_VERSION || 'latest', turns: process.env.GMOD_AGENT_TURNS || '60',
+    root, home, key: agentKey, allowSignIn, version: process.env.GMOD_CLAUDE_VERSION || 'latest', turns: process.env.GMOD_AGENT_TURNS || '60',
     env: { ...prEnv(), GMOD_TOKEN: forgeToken || token },
     prompt: agents.fixPrompt({ job, number, reports, request }),
   });

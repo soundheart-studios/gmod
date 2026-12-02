@@ -26,8 +26,11 @@ inputs:
     description: The token gmod comments, reports checks and merges with.
     default: ${{ github.token }}
   agent-key:
-    description: An Anthropic API key (sk-ant-api…). With it, agents in CI take ready jobs after each landing and hourly. Claude sign-in tokens (sk-ant-oat…) are refused. Leave empty for checks only, with no agents in CI.
+    description: An Anthropic API key (sk-ant-api…). With it, agents in CI take ready jobs after each landing and hourly. Claude sign-in tokens (sk-ant-oat…) are refused unless allow-sign-in-token is true. Leave empty for checks only, with no agents in CI.
     default: ''
+  allow-sign-in-token:
+    description: true lets agents run on a Claude sign-in token (claude setup-token, sk-ant-oat…) given as agent-key. They then share that person's usage limits and their cost isn't counted.
+    default: 'false'
   agents:
     description: At most this many agents work at once.
     default: '1'
@@ -77,6 +80,7 @@ runs:
         ANTHROPIC_API_KEY: ${{ inputs.reviewer-url == '' && inputs.reviewer-key || '' }}
         GMOD_REVIEW_MODE: ${{ inputs.blocking == 'false' && 'comment' || '' }}
         GMOD_AGENT_KEY: ${{ inputs.agent-key }}
+        GMOD_ALLOW_SIGN_IN_TOKEN: ${{ inputs.allow-sign-in-token }}
         GMOD_APP_ID: ${{ inputs.app-id }}
         GMOD_APP_KEY: ${{ inputs.app-key }}
         GMOD_AGENTS: ${{ inputs.agents }}
