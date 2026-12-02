@@ -143,7 +143,7 @@ function parse(argv) {
     const a = argv[i];
     if (!a.startsWith('--')) rest.push(a);
     else if (a === '--version') rest.unshift('version');
-    else if (['--json', '--allow-plan', '--no-branch', '--no-sync', '--shell', '--run', '--no-fetch', '--blocking', '--force', '--code-owners', '--auto', '--require-review', '--status', '--no-push', '--no-pr', '--advice', '--no-wait', '--candidates', '--resume', '--app', '--all', '--managed', '--yes', '--brief'].includes(a)) flags[a.slice(2)] = true;
+    else if (['--json', '--allow-plan', '--no-branch', '--no-sync', '--shell', '--run', '--no-fetch', '--blocking', '--force', '--code-owners', '--auto', '--require-review', '--status', '--no-push', '--no-pr', '--advice', '--no-wait', '--candidates', '--resume', '--app', '--all', '--managed', '--yes', '--brief', '--allow-sign-in-token'].includes(a)) flags[a.slice(2)] = true;
     else if (a === '--trailer') (flags.trailer ??= []).push(argv[++i]);
     else flags[a.slice(2)] = argv[++i];
   }
@@ -653,7 +653,7 @@ async function runCi(root, sub, flags, rest = []) {
     let value = '';
     if (flags['from-file']) value = readFileSync(flags['from-file'], 'utf8');
     else if (!process.stdin.isTTY && !fstatSync(0).isCharacterDevice()) value = readFileSync(0, 'utf8');
-    const r = await ci.setSecret(root, { name: rest[0], value: value.replace(/\r?\n$/, ''), url: flags.url, token });
+    const r = await ci.setSecret(root, { name: rest[0], value: value.replace(/\r?\n$/, ''), url: flags.url, token, allowSignIn: !!flags['allow-sign-in-token'] });
     return out(flags, { name: r.name, repo: `${r.forge.owner}/${r.forge.repo}` }, `${r.name} set on ${r.forge.owner}/${r.forge.repo}`);
   }
   throw new core.GmodError('gmod ci init | protect | check | forge-token | secret');
