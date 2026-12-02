@@ -73,7 +73,8 @@
     "shell-writes-noticed": "node --test test/shell-writes-noticed.test.mjs",
     "bootstrap-and-scope": "node --test test/bootstrap-and-scope.test.mjs",
     "sync-cost": "node --test test/sync-cost.test.mjs",
-    "sign-in-token": "node --test test/sign-in-token.test.mjs"
+    "sign-in-token": "node --test test/sign-in-token.test.mjs",
+    "ci-pin-1-10-0": "grep -q 'uses: soundheart-studios/gmod@v1.10.0' .github/workflows/gmod.yml"
   },
   "jobs": [
     {
@@ -2302,6 +2303,48 @@
           "check": "sign-in-token"
         }
       ]
+    },
+    {
+      "id": "release-1-10",
+      "phase": "release-1-10",
+      "goal": "Release gmod 1.10.0 with the sign-in token opt-in",
+      "brief": "Bump to 1.10.0 as 1.9.0 did: npm version 1.10.0 --no-git-tag-version, .claude-plugin/plugin.json, codex/plugin.json and codex/.codex-plugin/plugin.json by hand, test/release.test.mjs at 1.10.0, and a CHANGELOG.md 1.10.0 entry: agents in CI may run on a Claude sign-in token when the repository opts in (allow-sign-in-token input; GMOD_ALLOW_SIGN_IN_TOKEN in a committed .gitlab-ci.yml; gmod ci secret --allow-sign-in-token), passed as CLAUDE_CODE_OAUTH_TOKEN, per ADR 0004; refused as before otherwise. After landing: tag v1.10.0, publish the GitHub release, move the installed gmod.",
+      "files": [
+        "package.json",
+        "package-lock.json",
+        ".claude-plugin/plugin.json",
+        "codex/plugin.json",
+        "codex/.codex-plugin/plugin.json",
+        "CHANGELOG.md"
+      ],
+      "tests": [
+        "test/release.test.mjs"
+      ],
+      "done_when": [
+        {
+          "text": "package.json, package-lock.json and all plugin manifests say 1.10.0, and CHANGELOG.md has a 1.10.0 entry",
+          "check": "release"
+        }
+      ]
+    },
+    {
+      "id": "ci-gmod-1-10-0",
+      "phase": "release-1-10",
+      "after": [
+        "release-1-10"
+      ],
+      "goal": "CI runs gmod 1.10.0",
+      "brief": "Change `uses: soundheart-studios/gmod@v1.8.1` to `@v1.10.0` in .github/workflows/gmod.yml, nothing else, after v1.10.0 is tagged. (CI skipped 1.9.0.)",
+      "files": [
+        ".github/workflows/gmod.yml"
+      ],
+      "tests": [],
+      "done_when": [
+        {
+          "text": "the gmod workflow uses soundheart-studios/gmod@v1.10.0",
+          "check": "ci-pin-1-10-0"
+        }
+      ]
     }
   ],
   "phases": [
@@ -2472,6 +2515,14 @@
       "id": "sign-in-agents",
       "title": "Agents on a subscription",
       "outcome": "A repository can choose, in its committed CI settings, to let agents in CI run on a Claude sign-in token; without that choice it is refused as today."
+    },
+    {
+      "id": "release-1-10",
+      "title": "Release 1.10",
+      "outcome": "gmod 1.10.0 is released with the sign-in token opt-in for agents in CI, and gmod's own CI runs it.",
+      "after": [
+        "sign-in-agents"
+      ]
     }
   ]
 }
