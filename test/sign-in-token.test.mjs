@@ -2,6 +2,7 @@
 // through its committed CI configuration (ADR 0004).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -45,6 +46,39 @@ test('with the opt-in the token goes to Claude Code as CLAUDE_CODE_OAUTH_TOKEN, 
   assert.equal('ANTHROPIC_API_KEY' in a.env, false, 'no API key beside the sign-in token');
   assert.equal(a.env.PATH, '/bin');
   assert.match(a.note, /sign-in token/);
+});
+
+test('an opted-in agent run starts Claude Code on the sign-in token and logs that it does', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'gmod-oat-run-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  execFileSync('git', ['init', '-q', dir]);
+  const calls = [];
+  const spawn = (cmd, args, opts) => (calls.push({ cmd, env: opts.env }), { status: 0, stdout: 'done' });
+  const logged = [];
+  const log = console.log;
+  console.log = s => logged.push(String(s));
+  const prior = process.env.ANTHROPIC_API_KEY;
+  process.env.ANTHROPIC_API_KEY = 'the-reviewers-key';
+  try {
+    const r = agents.runAgent({ root: dir, home: dir, key: OAT, allowSignIn: true, spawn });
+    assert.equal(r.ok, true);
+  } finally {
+    console.log = log;
+    if (prior === undefined) delete process.env.ANTHROPIC_API_KEY; else process.env.ANTHROPIC_API_KEY = prior;
+  }
+  const claude = calls.find(c => c.cmd === 'claude');
+  assert.ok(claude, 'Claude Code was started');
+  assert.equal(claude.env.CLAUDE_CODE_OAUTH_TOKEN, OAT);
+  assert.equal('ANTHROPIC_API_KEY' in claude.env, false);
+  assert.ok(logged.includes(agents.SIGN_IN_RUN), 'the run says it ran on a sign-in token');
+});
+
+test('every agent run in the action and the GitLab job forwards the opt-in', () => {
+  for (const file of ['ci/action.mjs', 'ci/gitlab.mjs']) {
+    const runs = readFileSync(join(ROOT, file), 'utf8').split('agents.runAgent(').slice(1);
+    assert.ok(runs.length >= 2, `${file} runs agents`);
+    for (const call of runs) assert.match(call.slice(0, call.indexOf('});')), /\ballowSignIn\b/, `${file}: a runAgent call without allowSignIn`);
+  }
 });
 
 test('the action passes the opt-in only from its own input', () => {
