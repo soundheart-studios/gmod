@@ -3,7 +3,7 @@
 # gmod setup; gmod ci upgrade moves it to a newer release.
 name: gmod
 on:
-  pull_request: { types: [opened, synchronize, reopened, unlabeled] }
+  pull_request: { types: [opened, synchronize, reopened, labeled, unlabeled] }
   push: { branches: [main] }
   repository_dispatch: { types: [gmod] }
   issue_comment: { types: [created] }
