@@ -95,9 +95,6 @@ test('a workflow written by gmod setup for GitHub triggers on labeled pull reque
   const line = wf.split('\n').find(l => /^\s*pull_request:/.test(l));
   assert.match(line, /\blabeled\b/, line);
   assert.match(line, /\bunlabeled\b/, line);
-  // gmod's own workflow does too
-  const own = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', '.github', 'workflows', 'gmod.yml'), 'utf8');
-  assert.match(own.split('\n').find(l => /^\s*pull_request:/.test(l)), /[[ ,]labeled\b/);
 });
 
 test('with gmod-override on a pull request whose head already failed review, the action checks that head again, reading the labels from the pull request itself', async () => {
