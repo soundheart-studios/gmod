@@ -74,7 +74,10 @@
     "bootstrap-and-scope": "node --test test/bootstrap-and-scope.test.mjs",
     "sync-cost": "node --test test/sync-cost.test.mjs",
     "sign-in-token": "node --test test/sign-in-token.test.mjs",
-    "ci-pin-1-10-0": "grep -q 'uses: soundheart-studios/gmod@v1.10.0' .github/workflows/gmod.yml"
+    "ci-pin-1-10-0": "grep -q 'uses: soundheart-studios/gmod@v1.10.0' .github/workflows/gmod.yml",
+    "cards": "node --test test/cards.test.mjs",
+    "cards-cli": "node --test test/cards-cli.test.mjs",
+    "ci-pin-1-11-0": "grep -q 'uses: soundheart-studios/gmod@v1.11.0' .github/workflows/gmod.yml"
   },
   "jobs": [
     {
@@ -2345,6 +2348,105 @@
           "check": "ci-pin-1-10-0"
         }
       ]
+    },
+    {
+      "id": "cards-model",
+      "phase": "cards",
+      "goal": "Turn signals and jobs into cards with their actions",
+      "brief": "New pure module lib/cards.mjs (no imports beyond lib/signals.mjs, like signals it must stay importable by the mod's hook): cardsFrom(status, { project, forge }) returns { v: 1, cards } where status is core.status's record and forge is { kind: github|gitlab|gitea, web, owner, repo } or null. One card per signal, in signals order, then one per phase (or one for loose jobs). A card: { v, id (the signal's id, or phase:<id>), kind: proposal|adr|request|stuck|moved|phase, rev, tone: needs-you|working|done|waiting, title, summary, sections: [{ title?, lines: [{ text, mark: done|working|red|waiting|ready|add|change|drop|criterion }] }], links: [{ label, url }], actions: [...] }. An action is { id, label, style: primary|danger|null, confirm?: { title, text }, input?: { kind: note|option, label, required, options? }, decide?: { signal, action, rev } } for what gmod decide takes, or run: '<command>' for what it only advises (open, rebase). The labels are the pane's words (Approve, Ask for changes…, Reject, Accept, Answer…, New brief…, Set aside); approve, reject and accept carry a confirm; ask-changes, answer and rebrief carry an input (answer is kind option with the request's options when it has them). Actions are exactly the signal's actions: a card never offers what decide would refuse (no approve on a proposal that isn't ready). A proposal card lists its new and changed phases and jobs with their criteria and assumptions; a phase card lists its jobs with their stage in words (claimed, red, green, committed, pull request open, landed) and, given a forge, links: the job's branch and its pull requests (head gmod/<job>), and a landed job's commit from activity evidence. Without a forge there are no links. Not here: the CLI, any Slack or Block Kit shape.",
+      "files": [
+        "lib/cards.mjs"
+      ],
+      "tests": [
+        "test/cards.test.mjs"
+      ],
+      "done_when": [
+        {
+          "text": "each signal kind becomes one card whose actions are exactly the signal's actions, each with its label, style, confirm or input, and the decide arguments it needs (signal, action, rev)",
+          "check": "cards"
+        },
+        {
+          "text": "a proposal card shows its new and changed phases, jobs, criteria and assumptions, and offers no approve while the proposal isn't ready",
+          "check": "cards"
+        },
+        {
+          "text": "a phase card lists its jobs with their stage in words, and with a GitHub, GitLab or Gitea forge links each job's branch and pull requests and a landed job's commit; without a forge it has no links",
+          "check": "cards"
+        }
+      ]
+    },
+    {
+      "id": "cards-cli",
+      "phase": "cards",
+      "after": [
+        "cards-model"
+      ],
+      "goal": "gmod cards prints the cards for any surface",
+      "brief": "Add gmod cards [--no-sync] [--json] to bin/gmod.mjs: core.status (synced unless --no-sync), the forge from ci.detectForge (null when there is none or it can't tell), then cardsFrom; --json prints { v, stamp, project, cards } with the same stamp state and signals carry, text prints each card's title, lines and actions in words. Add it to the help, to docs/commands.md, and to docs/surfaces.md as the contract's cards section: the card and action shapes, that surfaces draw cards and send their actions to gmod decide and never invent their own, and that cards are computed, never stored. Not here: Slack.",
+      "files": [
+        "bin/gmod.mjs",
+        "docs/commands.md",
+        "docs/surfaces.md"
+      ],
+      "tests": [
+        "test/cards-cli.test.mjs"
+      ],
+      "done_when": [
+        {
+          "text": "gmod cards --json in a repository with a proposal and a red job prints the stamp, the proposal card with approve's decide arguments, the stuck card and the phase cards",
+          "check": "cards-cli"
+        },
+        {
+          "text": "with a GitHub origin the job lines link to github.com, and with a local origin there are no links",
+          "check": "cards-cli"
+        },
+        {
+          "text": "docs/surfaces.md documents gmod cards, its card and action shapes, and that surfaces send actions to gmod decide",
+          "check": "cards-cli"
+        }
+      ]
+    },
+    {
+      "id": "release-1-11",
+      "phase": "release-1-11",
+      "goal": "Release gmod 1.11.0 with gmod cards",
+      "brief": "Bump to 1.11.0 as 1.10.0 did: npm version 1.11.0 --no-git-tag-version, .claude-plugin/plugin.json, codex/plugin.json and codex/.codex-plugin/plugin.json by hand, test/release.test.mjs at 1.11.0, and a CHANGELOG.md 1.11.0 entry: gmod cards (--json), surface-neutral cards for what needs a person and each phase, with their actions as gmod decide arguments and links to branches, pull requests and commits. After landing: tag v1.11.0, publish the GitHub release, move the installed gmod.",
+      "files": [
+        "package.json",
+        "package-lock.json",
+        ".claude-plugin/plugin.json",
+        "codex/plugin.json",
+        "codex/.codex-plugin/plugin.json",
+        "CHANGELOG.md"
+      ],
+      "tests": [
+        "test/release.test.mjs"
+      ],
+      "done_when": [
+        {
+          "text": "package.json, package-lock.json and all plugin manifests say 1.11.0, and CHANGELOG.md has a 1.11.0 entry",
+          "check": "release"
+        }
+      ]
+    },
+    {
+      "id": "ci-gmod-1-11-0",
+      "phase": "release-1-11",
+      "after": [
+        "release-1-11"
+      ],
+      "goal": "CI runs gmod 1.11.0",
+      "brief": "Change `uses: soundheart-studios/gmod@v1.10.0` to `@v1.11.0` in .github/workflows/gmod.yml, nothing else, after v1.11.0 is tagged.",
+      "files": [
+        ".github/workflows/gmod.yml"
+      ],
+      "tests": [],
+      "done_when": [
+        {
+          "text": "the gmod workflow uses soundheart-studios/gmod@v1.11.0",
+          "check": "ci-pin-1-11-0"
+        }
+      ]
     }
   ],
   "phases": [
@@ -2522,6 +2624,19 @@
       "outcome": "gmod 1.10.0 is released with the sign-in token opt-in for agents in CI, and gmod's own CI runs it.",
       "after": [
         "sign-in-agents"
+      ]
+    },
+    {
+      "id": "cards",
+      "title": "Cards for surfaces",
+      "outcome": "Any surface (Slack, Skiff, Linear) can draw what needs a person and how each job stands, with the buttons and links to act on it, from gmod cards --json alone."
+    },
+    {
+      "id": "release-1-11",
+      "title": "Release 1.11",
+      "outcome": "gmod 1.11.0 is released with gmod cards, and gmod's own CI runs it.",
+      "after": [
+        "cards"
       ]
     }
   ]
