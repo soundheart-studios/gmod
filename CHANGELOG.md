@@ -2,6 +2,14 @@
 
 What each gmod release changes for you, with the details underneath.
 
+## 1.11.1 — 2026-12-03
+
+Fixes for rough edges found running a real plan end to end with agents in CI and decisions from Slack. Nothing changes in the protocol.
+
+- **`gmod-override` takes effect when it is added.** Workflows written by `gmod setup` for GitHub trigger on `labeled`, the action reads a pull request's labels as GitHub has them now (not the event's copy), and a head whose gate passed and whose review failed is checked again when it carries the label, rather than skipped as already checked. An override never stands in for a failed gate. Existing repositories get the trigger with their next workflow update. (#132)
+- **A refused push says it was refused.** When origin refuses a push of gmod's shared refs (no write access, a protected ref, a hook), approve, reject, ask-changes, drafts and ADR decisions say "origin refused the push of <ref>: <git's reason>" and leave everything as it was, instead of "the proposal changed a moment ago". A real race still reads as changed. (#133)
+- **A red counts only on the same tests as the green.** Each check records a hash of the job's test files; a red that ran on other tests (say, a test edited to fail and then put back) no longer lets the job commit. Jobs without test files keep the old rule. The gate's own proof is unchanged. (#134)
+
 ## 1.11.0 — 2026-12-03
 
 Surfaces can draw gmod without guessing: `gmod cards` hands every surface (Slack, Skiff, Linear) what needs a person and how each phase stands, as cards with exactly the actions a person may take, and the links to act on them. The rule that surfaces draw cards and act only through `gmod decide` is [ADR 0005](docs/adr/0005-surfaces-draw-gmod-s-cards-and-act-only-through-gmod-decide.md). The protocol is still v1: one command was added.
