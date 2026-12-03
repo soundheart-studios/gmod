@@ -169,10 +169,54 @@ build against. Skiff copies them into its `crates/gmod-contract`.
 
 Protocol v1, additive only. New fields (`stamp`, `rev`, `shared`, `requests`,
 `checks`, `left`) and new commands (`stamp`, `decide`, `ask`, `requests`,
-`setup --json`, `doctor --json`) are added to v1; readers ignore fields and
+`setup --json`, `doctor --json`, `cards`) are added to v1; readers ignore fields and
 commands they don't know, and ask `gmod capabilities --json` what this gmod
 speaks. Protocol v2 is for a real break only: a field removed or its meaning
 changed.
+
+## 9. `gmod cards`
+
+What to draw, worked out once for every surface ([ADR 0005](adr/0005-surfaces-draw-gmod-s-cards-and-act-only-through-gmod-decide.md)):
+each signal and each phase as a card, with exactly the actions a person may
+take on it. A surface translates cards to its own widgets (Slack's Block Kit,
+Skiff's views, a Linear comment) and never invents an action of its own.
+
+```
+gmod cards [--no-sync] [--json]
+```
+
+`--json` prints `{ v, stamp, project, cards }`, the stamp as `state` and
+`signals` carry it. Cards come in signals order (what needs a person), then
+one per phase, or one card `jobs` for jobs in no phase. They are computed from
+status on every read and never stored.
+
+```
+card   { v, id, kind, rev, tone, title, summary, sections, links, actions, progress? }
+         kind: proposal | adr | request | stuck | moved | phase
+         tone: needs-you | working | done | waiting
+         id:   the signal's id, or phase:<id>; rev: the signal's rev, or null
+         progress: { done, total }, on phase cards
+section { title?, lines: [line] }
+line   { text, mark, job?, stage?, where?, links? }
+         mark: done | working | red | waiting | ready | add | change | drop | criterion | null
+         stage, on job lines: claimed, red, green, committed, pull request open, landed, ready, after …
+action { id, label, style, confirm?, input?, decide? | run? }
+         style: primary | danger | null
+         confirm: { title, text }: ask before doing it (approve, reject, accept)
+         input: { kind: note | option, label, required, options? }: words to send as --note
+         decide: { signal, action, rev }
+         run: '<command>': advice the person runs themselves (open, rebase), not a decision
+```
+
+- A card's actions are exactly its signal's actions: a proposal that isn't
+  ready offers no approve, as `gmod decide` would refuse it.
+- A `decide` action is sent as `gmod decide <signal> <action> --rev <rev>`,
+  with `--note <input>` when it has an input, and `--via <surface>`.
+- Text is plain words: no Markdown, no Slack markup, no terminal escapes.
+- `links` on job lines point at the forge when origin names one (GitHub,
+  GitLab, Gitea): a claimed job's branch and its pull requests, a landed job's
+  commit. With a local origin there are none. Pull request numbers and check
+  results are the forge's to say; a surface that wants them asks the forge.
 
 ## Core or managed
 
