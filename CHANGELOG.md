@@ -2,6 +2,16 @@
 
 What each gmod release changes for you, with the details underneath.
 
+## 1.11.0 — 2026-12-03
+
+Surfaces can draw gmod without guessing: `gmod cards` hands every surface (Slack, Skiff, Linear) what needs a person and how each phase stands, as cards with exactly the actions a person may take, and the links to act on them. The rule that surfaces draw cards and act only through `gmod decide` is [ADR 0005](docs/adr/0005-surfaces-draw-gmod-s-cards-and-act-only-through-gmod-decide.md). The protocol is still v1: one command was added.
+
+### Cards for surfaces
+
+- **`gmod cards [--json]`** prints a card for each signal (a plan change, an ADR draft, an agent's request, a red job, a job main moved under), then one per phase. Each card has a title, its lines, a tone, and its actions: label, style, a confirm for approve, reject and accept, an input for answers and notes, and the `gmod decide` arguments (signal, action, rev) it takes. Advice such as open and rebase comes as the command to run. (#127, #128)
+- **Links to the forge.** A claimed job links its branch and pull requests, a landed job its commit, on GitHub, GitLab and Gitea; a local origin gets none. (#127)
+- **Plain words.** Card text has no Markdown, Slack markup or terminal escapes, so each surface styles it its own way. The shapes are in [docs/surfaces.md](docs/surfaces.md#9-gmod-cards). (#128)
+
 ## 1.10.0 — 2026-12-02
 
 Agents in CI can run on a Claude sign-in token (`claude setup-token`) when a repository chooses to, in its committed CI configuration. Without that choice nothing changes: the token is refused as before. The decision and its rules are [ADR 0004](docs/adr/0004-agents-run-on-a-sign-in-token-only-by-a-repository-s-committ.md). The protocol is still v1: only an input and a flag were added.
