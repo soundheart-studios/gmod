@@ -12,6 +12,7 @@
 | `gmod runner up` | Gitea: start a runner in Docker (`DOCKER_HOST=ssh://…` for another machine) |
 | `gmod ci secret <NAME>` | set a CI secret through the forge's CLI, the value piped in |
 | `gmod status`, `gmod next` | where everything stands; the next ready job |
+| `gmod cards` | what needs you and each phase, as cards with their actions, for Slack, Skiff and other surfaces |
 | `gmod pr --status` | how a job's pull request is doing |
 | `gmod version` | which gmod this is |
 

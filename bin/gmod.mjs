@@ -16,6 +16,7 @@ import * as decideLib from '../lib/decide.mjs';
 import * as requestsLib from '../lib/requests.mjs';
 import * as renderLib from '../lib/render.mjs';
 import * as watchLib from '../lib/watch.mjs';
+import * as cardsLib from '../lib/cards.mjs';
 import { createInterface } from 'node:readline/promises';
 import { readFileSync as readSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -27,6 +28,8 @@ const HELP = `gmod: planned work with proof, on plain git
   gmod plan                       every job and its state
   gmod state [--no-sync]          the plan and its progress (--json: the record faces like Skiff read)
   gmod signals [--no-sync]        what needs a person (--json: the signals faces like Skiff read)
+  gmod cards [--no-sync]          what needs a person and each phase, as cards with their actions
+                                  and links, for a surface to draw (--json; docs/surfaces.md, ADR 0005)
   gmod board [--width <n>] [--no-sync]
                                   the plan as plain text (what the pane shows), then any proposal
                                   and decision card with the gmod decide commands; --json: { lines }
@@ -181,6 +184,28 @@ async function publish(root, flags, branch, commit = 'HEAD') {
   } catch (e) {
     return [`couldn't open its pull request (${e.message.split('\n')[0]}): git push -u origin ${commit}:refs/heads/${branch}, then gmod pr --branch ${branch} --auto`];
   }
+}
+
+// The forge a card's links point at, or null when there is none to tell
+// (a local origin) or it can't be told: cards never guess a link.
+function cardsForge(root) {
+  let f;
+  try { f = ci.detectForge(root); } catch { return null; }
+  if (!f?.web) return null;
+  // GitLab projects can sit in nested groups: the owner is the path's groups.
+  if (f.kind === 'gitlab' && f.path) return { kind: f.kind, web: f.web, owner: f.path.split('/').slice(0, -1).join('/'), repo: f.path.split('/').at(-1) };
+  return { kind: f.kind, web: f.web, owner: f.owner, repo: f.repo };
+}
+
+// Cards in words, for a person at a terminal.
+function cardsText(cards) {
+  if (!cards.length) return 'no cards: nothing needs you and the plan has no jobs';
+  return cards.map(c => {
+    const head = c.kind === 'phase' ? `${c.title} · ${c.progress.done} of ${c.progress.total}` : `${c.title}${c.summary ? `: ${c.summary}` : ''}`;
+    const lines = c.sections.flatMap(s => [...(s.title ? [`  ${s.title}`] : []), ...s.lines.map(l => `    ${l.mark ? `${(l.stage ?? l.mark).padEnd(18)} ` : ''}${l.text}`)]);
+    const acts = c.actions.length ? [`  ${c.actions.map(a => `[${a.label}]`).join(' ')}`] : [];
+    return [head, ...lines, ...acts].join('\n');
+  }).join('\n\n');
 }
 
 function json(text, what) {
@@ -384,6 +409,15 @@ async function main() {
       const list = signalsLib.signalsFrom(st, { project: projectName(root) });
       // Workers are a face's own: gmod runs none, so the list is empty.
       return out(flags, { v: signalsLib.SIGNALS_VERSION, stamp: at, signals: list, workers: [] }, signalsLib.describe(list));
+    }
+    case 'cards': {
+      const at = stampLib.stamp(root);
+      const st = core.status(root, { sync: !flags['no-sync'] });
+      if (!st.governed && !st.proposal) throw new core.GmodError(`no ${core.PLAN} here (gmod init)`);
+      const { activity } = stateLib.state(root, { sync: false });
+      const forge = cardsForge(root);
+      const r = cardsLib.cardsFrom(st, { project: projectName(root), forge, activity });
+      return out(flags, { v: r.v, stamp: at, project: projectName(root), cards: r.cards }, cardsText(r.cards));
     }
     case 'board': {
       const st = core.status(root, { sync: !flags['no-sync'] });
