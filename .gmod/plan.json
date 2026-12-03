@@ -77,7 +77,11 @@
     "ci-pin-1-10-0": "grep -q 'uses: soundheart-studios/gmod@v1.10.0' .github/workflows/gmod.yml",
     "cards": "node --test test/cards.test.mjs",
     "cards-cli": "node --test test/cards-cli.test.mjs",
-    "ci-pin-1-11-0": "grep -q 'uses: soundheart-studios/gmod@v1.11.0' .github/workflows/gmod.yml"
+    "ci-pin-1-11-0": "grep -q 'uses: soundheart-studios/gmod@v1.11.0' .github/workflows/gmod.yml",
+    "override-on-label": "node --test test/override-on-label.test.mjs",
+    "refused-push-words": "node --test test/refused-push-words.test.mjs",
+    "red-on-same-tests": "node --test test/red-on-same-tests.test.mjs",
+    "ci-pin-1-11-1": "grep -q 'uses: soundheart-studios/gmod@v1.11.1' .github/workflows/gmod.yml"
   },
   "jobs": [
     {
@@ -2447,6 +2451,125 @@
           "check": "ci-pin-1-11-0"
         }
       ]
+    },
+    {
+      "id": "override-on-label",
+      "phase": "rough-edges",
+      "goal": "The override label takes effect when it is added",
+      "brief": "Today a maintainer's gmod-override on a pull request whose review failed does nothing until a new commit: GitHub workflows written by gmod setup don't trigger on labeled (lib/setup.mjs writes pull_request types without it), a re-run replays the old event without the label, and on any new event ci/action.mjs skips a head another run already checked (gatedElsewhere). Make setup write labeled into the GitHub pull_request types, as the Gitea template already does, and in ci/action.mjs, when the pull request carries gmod-override and its head's latest review status is failure, don't skip it as already checked: run the gate and review again on that head so the override is read and recorded ('Overridden by a maintainer') and the pull request lands on green. Read labels from the pull request as the API has it now, not the event's copy. gmod's own .github/workflows/gmod.yml gains labeled too. Not here: GitLab (its pipeline re-runs on demand), changing what an override means.",
+      "files": [
+        "lib/setup.mjs",
+        "ci/action.mjs",
+        ".github/workflows/gmod.yml"
+      ],
+      "tests": [
+        "test/override-on-label.test.mjs"
+      ],
+      "done_when": [
+        {
+          "text": "a workflow written by gmod setup for GitHub triggers on labeled pull requests",
+          "check": "override-on-label"
+        },
+        {
+          "text": "with gmod-override on a pull request whose head already failed review, the action checks that head again instead of skipping it, and reads the labels from the pull request itself",
+          "check": "override-on-label"
+        },
+        {
+          "text": "without the label, or when the head's review didn't fail, an already-checked head is still skipped as today",
+          "check": "override-on-label"
+        }
+      ]
+    },
+    {
+      "id": "refused-push-words",
+      "phase": "rough-edges",
+      "goal": "A refused push says it was refused",
+      "brief": "lib/shared.mjs publish returns race whenever a push fails and origin still answers ls-remote, so a push origin refuses (no write access, a protected ref, a hook) reads as 'the proposal changed a moment ago: look at it again' in approve, reject and the other shared writes. Tell them apart: race only when origin's ref really moved from what we last saw; otherwise refused, with git's own reason. Surface it in core's messages (approve, reject, ask-changes, describe, ADR drafts) as 'origin refused the push of <ref>: <reason>', and leave everything local as it was before the attempt. Not here: retrying, credentials.",
+      "files": [
+        "lib/shared.mjs",
+        "lib/core.mjs",
+        "lib/adr.mjs"
+      ],
+      "tests": [
+        "test/refused-push-words.test.mjs"
+      ],
+      "done_when": [
+        {
+          "text": "approving or rejecting a proposal when origin refuses the push says origin refused it, with git's reason, and leaves the proposal in place here and on origin",
+          "check": "refused-push-words"
+        },
+        {
+          "text": "when origin's ref really moved since it was read, it is still reported as changed",
+          "check": "refused-push-words"
+        }
+      ]
+    },
+    {
+      "id": "red-on-same-tests",
+      "phase": "rough-edges",
+      "goal": "A red only counts on the same tests as the green",
+      "brief": "An agent in keep recorded its red by editing an expected value in a test, running the check, then restoring it: the red then says nothing about the tests that landed. Record, with every check run, a hash of the job's test files (its tests globs); a green counts as after a red only when some red run had the same test hash. Otherwise check says the red was on other tests and to run it red on these (with the code put back), and commit is refused as when no red was seen. The gate's own proof is unchanged (it already puts the code back and keeps the tests). A job without test files keeps today's rule. Not here: the gate, the reviewer.",
+      "files": [
+        "lib/core.mjs"
+      ],
+      "tests": [
+        "test/red-on-same-tests.test.mjs"
+      ],
+      "done_when": [
+        {
+          "text": "a red run on edited tests followed by a green on restored tests doesn't count: check says so and commit is refused",
+          "check": "red-on-same-tests"
+        },
+        {
+          "text": "a red and a green on the same tests, with only the code changed between them, still lets the job commit",
+          "check": "red-on-same-tests"
+        }
+      ],
+      "after": [
+        "refused-push-words"
+      ]
+    },
+    {
+      "id": "release-1-11-1",
+      "phase": "release-1-11-1",
+      "goal": "Release gmod 1.11.1 with the rough-edge fixes",
+      "brief": "Bump to 1.11.1 as 1.11.0 did: npm version 1.11.1 --no-git-tag-version, .claude-plugin/plugin.json, codex/plugin.json and codex/.codex-plugin/plugin.json by hand, test/release.test.mjs at 1.11.1, and a CHANGELOG.md 1.11.1 entry: gmod-override takes effect when added (workflows trigger on labeled; an already-checked head with a failed review is checked again), a refused push is reported as refused, and a red counts only on the same tests as the green. After landing: tag v1.11.1, publish the release, move the installed gmod.",
+      "files": [
+        "package.json",
+        "package-lock.json",
+        ".claude-plugin/plugin.json",
+        "codex/plugin.json",
+        "codex/.codex-plugin/plugin.json",
+        "CHANGELOG.md"
+      ],
+      "tests": [
+        "test/release.test.mjs"
+      ],
+      "done_when": [
+        {
+          "text": "package.json, package-lock.json and all plugin manifests say 1.11.1, and CHANGELOG.md has a 1.11.1 entry",
+          "check": "release"
+        }
+      ]
+    },
+    {
+      "id": "ci-gmod-1-11-1",
+      "phase": "release-1-11-1",
+      "after": [
+        "release-1-11-1"
+      ],
+      "goal": "CI runs gmod 1.11.1",
+      "brief": "Change `uses: soundheart-studios/gmod@v1.11.0` to `@v1.11.1` in .github/workflows/gmod.yml, nothing else, after v1.11.1 is tagged.",
+      "files": [
+        ".github/workflows/gmod.yml"
+      ],
+      "tests": [],
+      "done_when": [
+        {
+          "text": "the gmod workflow uses soundheart-studios/gmod@v1.11.1",
+          "check": "ci-pin-1-11-1"
+        }
+      ]
     }
   ],
   "phases": [
@@ -2589,7 +2712,7 @@
       "title": "A truer gate",
       "outcome": "The gate and the review hold what they claim: no job is finished by another's pull request, every check is proven, and the verdict is computed in code.",
       "after": [
-        "codex-person"
+        "rough-edges"
       ]
     },
     {
@@ -2611,7 +2734,10 @@
     {
       "id": "lean-sync",
       "title": "Lean sync",
-      "outcome": "A gmod sync costs a handful of git processes, however many shared refs a repository holds."
+      "outcome": "A gmod sync costs a handful of git processes, however many shared refs a repository holds.",
+      "after": [
+        "rough-edges"
+      ]
     },
     {
       "id": "sign-in-agents",
@@ -2637,6 +2763,19 @@
       "outcome": "gmod 1.11.0 is released with gmod cards, and gmod's own CI runs it.",
       "after": [
         "cards"
+      ]
+    },
+    {
+      "id": "rough-edges",
+      "title": "Rough edges",
+      "outcome": "A maintainer's gmod-override takes effect when the label is added, a refused push is reported as refused, and a red only counts when it ran on the same tests as the green."
+    },
+    {
+      "id": "release-1-11-1",
+      "title": "Release 1.11.1",
+      "outcome": "gmod 1.11.1 is released with these fixes, and gmod's own CI runs it.",
+      "after": [
+        "rough-edges"
       ]
     }
   ]
