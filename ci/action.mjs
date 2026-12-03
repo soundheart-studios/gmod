@@ -348,6 +348,14 @@ async function mention() {
 //   - after-merge's marker (pending, no run behind it yet) when this run is
 //     the dispatch it was set for ({check, head} naming this head).
 // Gitea holds no runs, so it is gated as before.
+// The head's gate passed and its review failed, as its commit statuses say.
+async function reviewFailedAfterGate(sha) {
+  const r = await gh('GET', `/commits/${sha}/status`);
+  if (!r.ok) return false;
+  const state = ctx => { const s = (r.json?.statuses ?? []).find(x => x.context === ctx); return s ? (s.state ?? s.status) : null; };
+  return state(CONTEXT.gate) === 'success' && state(CONTEXT.review) === 'failure';
+}
+
 async function gatedElsewhere(sha, dispatchedHead) {
   if (gitea) return null;
   const r = await gh('GET', `/commits/${sha}/status`);
@@ -378,8 +386,16 @@ async function checkAndLand(pr, dispatchedHead) {
   }
   if (pr.state !== 'open') return 0;
   const sha = pr.head.sha;
+  // The labels as the pull request has them now: the event's copy can
+  // predate a maintainer's gmod-override (a re-run replays the old event).
+  const current = (await gh('GET', `/pulls/${pr.number}`)).json;
+  const labels = (current?.labels ?? pr.labels ?? []).map(l => l.name);
   const before = await gatedElsewhere(sha, dispatchedHead);
-  if (before) {
+  // A maintainer overrode a failed review on a head whose gate passed:
+  // check it again, so the override is read and recorded, and it can land.
+  const overriding = before && labels.includes('gmod-override') && await reviewFailedAfterGate(sha);
+  if (overriding) summary(`#${pr.number} at ${sha.slice(0, 10)} failed review and carries gmod-override: checking it again`);
+  if (before && !overriding) {
     const state = before.state ?? before.status;
     summary(`#${pr.number} at ${sha.slice(0, 10)} is already ${state === 'pending' ? 'being checked' : `checked (gate ${state})`} by another run${before.target_url ? ` (${before.target_url})` : ''}; this run skips gate, review and landing.`);
     return 0;
@@ -395,7 +411,6 @@ async function checkAndLand(pr, dispatchedHead) {
 
   if (reviewer) {
     await status(sha, CONTEXT.review, 'pending', 'the AI is reading it');
-    const labels = (pr.labels ?? []).map(l => l.name);
     const review = run('ci/review.mjs', [...common, '--report', 'review.md'], { GMOD_REVIEW_OVERRIDE: labels.includes('gmod-override') ? '1' : '0' });
     await status(sha, CONTEXT.review, review === 0 ? 'success' : 'failure', review === 0 ? 'passed' : 'failed: see the review comment');
     comment(pr.number, 'gmod-review', 'review.md');
