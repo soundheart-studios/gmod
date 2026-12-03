@@ -1,0 +1,5 @@
+# cards-model: Turn signals and jobs into cards with their actions
+
+- 2026-12-03T06:47:57.792Z check: red (each signal kind becomes one card whose actions are exactly the signal's actions, each with its label, style, confirm or input, and the decide arguments it needs (signal, action, rev); a proposal card shows its new and changed phases, jobs, criteria and assumptions, and offers no approve while the proposal isn't ready; a phase card lists its jobs with their stage in words, and with a GitHub, GitLab or Gitea forge links each job's branch and pull requests and a landed job's commit; without a forge it has no links)
+- 2026-12-03T06:48:59.394Z check: green
+- 2026-12-03T06:49:07.891Z dev@soundheart.io: Cards take `activity` (state's landed list) as an option, since core.status has no activity; cards-cli passes it. Links sit on job lines (line.links), not on the phase card. A landed job links its commit; a claimed job links branch + PR search; ready/waiting jobs link nothing. Card text is plain words per ADR 0005.
