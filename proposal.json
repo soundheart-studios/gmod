@@ -85,7 +85,8 @@
       "override-on-label": "node --test test/override-on-label.test.mjs",
       "refused-push-words": "node --test test/refused-push-words.test.mjs",
       "red-on-same-tests": "node --test test/red-on-same-tests.test.mjs",
-      "ci-pin-1-11-1": "grep -q 'uses: soundheart-studios/gmod@v1.11.1' .github/workflows/gmod.yml"
+      "ci-pin-1-11-1": "grep -q 'uses: soundheart-studios/gmod@v1.11.1' .github/workflows/gmod.yml",
+      "app-git-credentials": "node --test test/app-git-credentials.test.mjs"
     },
     "jobs": [
       {
@@ -2572,6 +2573,28 @@
           {
             "text": "the gmod workflow uses soundheart-studios/gmod@v1.11.1",
             "check": "ci-pin-1-11-1"
+          }
+        ]
+      },
+      {
+        "id": "app-git-credentials",
+        "phase": "app-pushes",
+        "goal": "git pushes as the App, not CI's token",
+        "brief": "In ci/action.mjs, with app-id/app-key, gmod adds its own http.https://github.com/.extraheader, but actions/checkout keeps CI's token in a credentials file it includes (includeIf.gitdir) and git sends both headers; GitHub took CI's, so a branch update pushed by the App started no run (keep #21, commit 19b057c), while gmod skipped its dispatch believing the App's push would. Make git carry only the App's header: reset the list (an empty extraheader value) before adding the App's, or remove checkout's entries, so `git config --get-all` resolution yields exactly one Authorization header, the App's. Without an App nothing changes.",
+        "files": [
+          "ci/action.mjs"
+        ],
+        "tests": [
+          "test/app-git-credentials.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "with an App and checkout's included credentials in place, git resolves exactly one extra header for github.com, the App's",
+            "check": "app-git-credentials"
+          },
+          {
+            "text": "without an App the checkout's credentials are left as they were",
+            "check": "app-git-credentials"
           }
         ]
       }
