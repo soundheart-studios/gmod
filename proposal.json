@@ -2606,17 +2606,17 @@
         "files": [
           "package.json",
           "package-lock.json",
-          "CHANGELOG.md",
-          "plugins/**",
-          "codex/**",
-          ".claude-plugin/**"
+          ".claude-plugin/plugin.json",
+          "codex/plugin.json",
+          "codex/.codex-plugin/plugin.json",
+          "CHANGELOG.md"
         ],
         "tests": [
           "test/release.test.mjs"
         ],
         "done_when": [
           {
-            "text": "every version says 1.11.2 and the changelog has its entry",
+            "text": "package.json, package-lock.json and all plugin manifests say 1.11.2, and CHANGELOG.md has a 1.11.2 entry",
             "check": "release"
           }
         ],
