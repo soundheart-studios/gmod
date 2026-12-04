@@ -2597,6 +2597,32 @@
             "check": "app-git-credentials"
           }
         ]
+      },
+      {
+        "id": "release-1-11-2",
+        "phase": "app-pushes",
+        "goal": "Release gmod 1.11.2",
+        "brief": "Bump package.json, the plugin manifests, CHANGELOG and test/release.test.mjs to 1.11.2, as release-1-11-1 did. The tag and GitHub release follow its landing.",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          "CHANGELOG.md",
+          "plugins/**",
+          "codex/**",
+          ".claude-plugin/**"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "every version says 1.11.2 and the changelog has its entry",
+            "check": "release"
+          }
+        ],
+        "after": [
+          "app-git-credentials"
+        ]
       }
     ],
     "phases": [
