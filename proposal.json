@@ -1,0 +1,2795 @@
+{
+  "by": "dev@soundheart.io",
+  "at": "2026-12-04T00:54:51.588Z",
+  "base": "1ea8e7e12e74c3d3bacb31b0cd6cef1d38fef927",
+  "plan": {
+    "main": "main",
+    "checks": {
+      "runs-on": "node --test test/setup-runs-on.test.mjs",
+      "commit-files": "node --test test/commit-files.test.mjs",
+      "ci-job": "node --test test/ci-change-job.test.mjs",
+      "pr-status": "node --test test/pr-status.test.mjs",
+      "catch-up": "node --test test/catch-up.test.mjs",
+      "state": "node --test test/state.test.mjs",
+      "signals": "node --test test/signals.test.mjs",
+      "capabilities": "node --test test/capabilities.test.mjs",
+      "managed": "node --test test/managed.test.mjs",
+      "suite": "npm test",
+      "skip-gated": "node --test test/skip-gated.test.mjs",
+      "doctor-catch-up": "node --test test/doctor-catch-up.test.mjs",
+      "suite-list": "node --test test/suite.test.mjs",
+      "release": "node --test test/release.test.mjs",
+      "mod": "npx -y @anthropic-ai/claude-code plugin test .",
+      "approve-branch": "node --test --test-name-pattern=\"approve on a job's branch\" test/approve-anywhere.test.mjs",
+      "approve-main": "node --test --test-name-pattern=\"approve on main\" test/approve-anywhere.test.mjs",
+      "adr-branch": "node --test --test-name-pattern=\"adr accept on a job's branch\" test/approve-anywhere.test.mjs",
+      "managed-gate": "node --test test/managed-gate.test.mjs",
+      "review": "node --test test/review.test.mjs",
+      "ci-pin": "grep -q 'uses: soundheart-studios/gmod@v1.6.0' .github/workflows/gmod.yml",
+      "fast-read": "node --test test/fast-read.test.mjs",
+      "ci-pin-1-6-1": "grep -q 'uses: soundheart-studios/gmod@v1.6.1' .github/workflows/gmod.yml",
+      "ci-tests": "node --test test/ci.test.mjs",
+      "ci-pin-1-6-2": "grep -q \"uses: soundheart-studios/gmod@v1.6.2\" .github/workflows/gmod.yml",
+      "surfaces-doc": "node --test test/surfaces-doc.test.mjs",
+      "stamp": "node --test test/stamp.test.mjs",
+      "shared-proposal": "node --test test/shared-proposal.test.mjs",
+      "shared-adr-drafts": "node --test test/shared-adr-drafts.test.mjs",
+      "shared-runs": "node --test test/shared-runs.test.mjs",
+      "signal-ids": "node --test test/signal-ids.test.mjs",
+      "decide": "node --test test/decide.test.mjs",
+      "ci-pin-1-7-0": "grep -q \"uses: soundheart-studios/gmod@v1.7.0\" .github/workflows/gmod.yml",
+      "empty-proposal": "node --test test/empty-proposal.test.mjs",
+      "decision-pr-title": "node --test test/decision-pr-title.test.mjs",
+      "test-signing": "node --import ./test/setup.mjs --test test/test-signing.test.mjs",
+      "setup-restart": "grep -qi 'restart Claude Code' docs/setup.md",
+      "release-branch": "node --test test/release-branch.test.mjs",
+      "ci-pin-1-7-1": "grep -q \"uses: soundheart-studios/gmod@v1.7.1\" .github/workflows/gmod.yml",
+      "landed-proposal": "node --test test/landed-proposal.test.mjs",
+      "ci-pin-1-7-2": "grep -q \"uses: soundheart-studios/gmod@v1.7.2\" .github/workflows/gmod.yml",
+      "requests": "node --test test/requests.test.mjs",
+      "resolve-stuck": "node --test test/resolve-stuck.test.mjs",
+      "rebrief": "node --test test/rebrief.test.mjs",
+      "setup-json": "node --test test/setup-json.test.mjs",
+      "doctor-json": "node --test test/doctor-json.test.mjs",
+      "fixtures": "node --test test/fixtures.test.mjs test/surfaces-doc.test.mjs",
+      "ci-pin-1-8-0": "grep -q \"uses: soundheart-studios/gmod@v1.8.0\" .github/workflows/gmod.yml",
+      "status-brief": "node --test test/status-brief.test.mjs",
+      "ci-pin-1-8-1": "grep -q \"uses: soundheart-studios/gmod@v1.8.1\" .github/workflows/gmod.yml",
+      "shell-rules": "node --test test/shell-rules.test.mjs",
+      "render": "node --test test/render.test.mjs",
+      "mcp": "node --test test/mcp.test.mjs",
+      "codex-guards": "node --test test/codex-guards.test.mjs",
+      "codex-context": "node --test test/codex-context.test.mjs",
+      "codex-plugin": "node --test test/codex-plugin.test.mjs",
+      "watch": "node --test test/watch.test.mjs",
+      "codex-docs": "node --test test/codex-docs.test.mjs",
+      "foreign-subjects": "node --test test/foreign-subjects.test.mjs",
+      "prove-each-check": "node --test test/prove-each-check.test.mjs",
+      "regress-checks": "node --test test/regress-checks.test.mjs",
+      "review-verdict": "node --test test/review-verdict.test.mjs",
+      "checks-clean-env": "node --test test/checks-clean-env.test.mjs",
+      "agent-credentials": "node --test test/agent-credentials.test.mjs",
+      "checks-from-app": "node --test test/checks-from-app.test.mjs",
+      "owners": "node --test test/owners.test.mjs",
+      "signed-decisions": "node --test test/signed-decisions.test.mjs",
+      "land-person": "node --test test/land-person.test.mjs",
+      "commit-without-forge": "node --test test/commit-without-forge.test.mjs",
+      "shell-writes-noticed": "node --test test/shell-writes-noticed.test.mjs",
+      "bootstrap-and-scope": "node --test test/bootstrap-and-scope.test.mjs",
+      "sync-cost": "node --test test/sync-cost.test.mjs",
+      "sign-in-token": "node --test test/sign-in-token.test.mjs",
+      "ci-pin-1-10-0": "grep -q 'uses: soundheart-studios/gmod@v1.10.0' .github/workflows/gmod.yml",
+      "cards": "node --test test/cards.test.mjs",
+      "cards-cli": "node --test test/cards-cli.test.mjs",
+      "ci-pin-1-11-0": "grep -q 'uses: soundheart-studios/gmod@v1.11.0' .github/workflows/gmod.yml",
+      "override-on-label": "node --test test/override-on-label.test.mjs",
+      "refused-push-words": "node --test test/refused-push-words.test.mjs",
+      "red-on-same-tests": "node --test test/red-on-same-tests.test.mjs",
+      "ci-pin-1-11-1": "grep -q 'uses: soundheart-studios/gmod@v1.11.1' .github/workflows/gmod.yml"
+    },
+    "jobs": [
+      {
+        "id": "setup-runs-on",
+        "phase": "fixes",
+        "goal": "setup honours --runs-on on GitHub too",
+        "brief": "setup.mjs only passes runsOn to the workflow for Gitea; on GitHub the workflow always says ubuntu-latest. Pass it for GitHub, and make doctor flag a workflow whose runs-on differs from the runner the person chose (or a self-hosted label with no runner).",
+        "files": [
+          "lib/setup.mjs",
+          "lib/ci.mjs"
+        ],
+        "tests": [
+          "test/setup-runs-on.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "setup --runs-on <label> on a GitHub repo writes runs-on: <label>",
+            "check": "runs-on"
+          },
+          {
+            "text": "doctor reports a self-hosted label that no runner carries",
+            "check": "runs-on"
+          }
+        ]
+      },
+      {
+        "id": "commit-only-job-files",
+        "phase": "fixes",
+        "goal": "gmod commit stages only the job's own files",
+        "brief": "commitJob runs git add -A, so nested repositories (e.g. agent worktrees under .claude/worktrees) and stray files end up committed as gitlinks. Stage exactly the files the last green check ran on, within the job's files and tests, plus its journal; never gitlinks.",
+        "files": [
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/commit-files.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a nested git repository in the worktree is not committed",
+            "check": "commit-files"
+          },
+          {
+            "text": "an untracked file outside the job is not committed",
+            "check": "commit-files"
+          },
+          {
+            "text": "a file deleted or renamed inside the job is still committed",
+            "check": "commit-files"
+          }
+        ]
+      },
+      {
+        "id": "ci-change-job",
+        "phase": "fixes",
+        "goal": "A CI change can be made as a planned job",
+        "brief": "The gate passes a CI change only when it carries CI files alone, but a job always adds its journal and a test, so no job can change CI. Let a job whose files are all CI/governance files land as a governance change: its journal is allowed, and its check may be a governance check under .gmod/ rather than a test file. Keep: CI changes never mixed with code.",
+        "files": [
+          "ci/action.mjs",
+          "lib/core.mjs",
+          "lib/receive.mjs"
+        ],
+        "tests": [
+          "test/ci-change-job.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a job changing only the workflow passes the gate as a governance change",
+            "check": "ci-job"
+          },
+          {
+            "text": "a job mixing workflow and code is still refused",
+            "check": "ci-job"
+          }
+        ],
+        "after": [
+          "commit-only-job-files"
+        ]
+      },
+      {
+        "id": "pr-status-github",
+        "phase": "fixes",
+        "goal": "pr --status works on GitHub",
+        "brief": "prStatus throws on anything but Gitea. Read the PR's checks and the gate's and review's reports through gh on GitHub (and glab on GitLab if cheap), so agents can follow their pull requests with mcp__gmod__pr_status.",
+        "files": [
+          "lib/ci.mjs",
+          "lib/gitlab.mjs"
+        ],
+        "tests": [
+          "test/pr-status.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "pr --status on a GitHub repo reports the checks and both reports from recorded gh output",
+            "check": "pr-status"
+          }
+        ],
+        "after": [
+          "setup-runs-on"
+        ]
+      },
+      {
+        "id": "catch-up-checks",
+        "phase": "fixes",
+        "goal": "Branches gmod catches up get checked without a person",
+        "brief": "After a landing, CI merges main into open job branches as github-actions[bot]; GitHub then holds those pull_request runs as action_required, so they wait for a person. After a catch-up, start the gate through repository_dispatch (already in the workflow) for that branch, or push as the GitHub App when one is set, so no run needs approval. (doctor-catch-up-path reports which path is in use.)",
+        "files": [
+          "ci/after-merge.mjs",
+          "lib/app.mjs"
+        ],
+        "tests": [
+          "test/catch-up.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a catch-up dispatches a gate run for the branch instead of relying on the bot push",
+            "check": "catch-up"
+          },
+          {
+            "text": "a branch is not checked twice for the same commit",
+            "check": "catch-up"
+          }
+        ]
+      },
+      {
+        "id": "state-json",
+        "phase": "contract",
+        "goal": "gmod state --json prints the plan and its progress",
+        "brief": "DESIGN E1 (in ~/skiff/DESIGN.md 6.3, 6.4): a state record {v:1, project, plan (phases, backlog, voyages when present), jobs with state, modality if declared, ruleset if any, activity} built from plan.json, claims, main's history and the journal. Skiff already reads this shape from recordings: match ~/skiff/crates/skiff-host/tests/fixtures/gmod/v1/state/*.json, which define the contract.",
+        "files": [
+          "lib/state.mjs",
+          "bin/gmod.mjs"
+        ],
+        "tests": [
+          "test/state.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "state --json on a test repo lists phases, jobs and their states",
+            "check": "state"
+          },
+          {
+            "text": "a job with a landed <job>: commit shows as proven",
+            "check": "state"
+          }
+        ]
+      },
+      {
+        "id": "signals-json",
+        "phase": "contract",
+        "goal": "gmod signals --json lists what needs a person",
+        "brief": "DESIGN E1 and D9/D10: move the pane's Needs-you logic (hooks/register.tsx) into lib/signals.mjs, computed from state, never stored; each signal has a stable id (hash of its cause), kind decide|unstick|know, a plain question, evidence and actions. The pane then calls the same function. Match the shape in ~/skiff/crates/skiff-host/tests/fixtures/gmod/v1/signals/*.json.",
+        "files": [
+          "lib/signals.mjs",
+          "bin/gmod.mjs",
+          "hooks/register.tsx"
+        ],
+        "tests": [
+          "test/signals.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a pending proposal and a stuck job each give a signal with a stable id",
+            "check": "signals"
+          },
+          {
+            "text": "a resolved cause no longer gives its signal",
+            "check": "signals"
+          },
+          {
+            "text": "the pane shows the same Needs-you items as before on recorded cases",
+            "check": "signals"
+          }
+        ],
+        "after": [
+          "state-json"
+        ]
+      },
+      {
+        "id": "capabilities-json",
+        "phase": "contract",
+        "goal": "gmod capabilities --json says what this gmod speaks",
+        "brief": "DESIGN E2 and 6.5: {v:1, engine:\"gmod\", version, protocol:\"1.0\", enforcers:[...], managed: true|false (this gmod supports managed mode), presets?, inventory?}. A face uses it to know which managed features exist before offering them. Match ~/skiff/crates/skiff-host/tests/fixtures/gmod/v1/gmod.",
+        "files": [
+          "lib/capabilities.mjs",
+          "bin/gmod.mjs"
+        ],
+        "tests": [
+          "test/capabilities.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "capabilities --json prints the version, protocol 1.x and the enforcers",
+            "check": "capabilities"
+          }
+        ],
+        "after": [
+          "signals-json"
+        ]
+      },
+      {
+        "id": "managed-switch",
+        "phase": "managed",
+        "goal": "A per-repo switch for managed features, off by default",
+        "brief": "Managed mode is where face-driven features (voyages, requests, decide, packs) will live; this job adds only the switch. .gmod/managed.json {v:1, managed:true} written as a governance decision by `gmod manage on|off` (a person, never an agent; refused from an agent identity), read by `gmod manage status`. state --json reports managed:true|false. When off (the default, and when the file is absent) nothing in the plan format, pane, gate or commands changes: prove it by running the existing suite against a repo with the switch off. See the ADR on managed features.",
+        "files": [
+          "lib/managed.mjs",
+          "bin/gmod.mjs",
+          "lib/state.mjs",
+          "lib/capabilities.mjs"
+        ],
+        "tests": [
+          "test/managed.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "gmod manage on writes .gmod/managed.json as a decision and state --json says managed: true",
+            "check": "managed"
+          },
+          {
+            "text": "an agent identity is refused",
+            "check": "managed"
+          },
+          {
+            "text": "with the switch off, the existing test suite passes unchanged",
+            "check": "suite"
+          }
+        ],
+        "after": [
+          "capabilities-json"
+        ]
+      },
+      {
+        "id": "skip-gated-head",
+        "phase": "fixes",
+        "goal": "The gate runs once per pull request commit",
+        "brief": "When a held github-actions[bot] pull_request run (action_required) is approved after gmod already dispatched a gate run for the same head, the gate and review run twice. In ci/action.mjs, before gating a pull request, look up the head commit's statuses; if gmod/gate (the gate's context) already reported for that sha, skip gate, review and land for this run and say so in the summary. A new head commit is gated as usual.",
+        "files": [
+          "ci/action.mjs"
+        ],
+        "tests": [
+          "test/skip-gated.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a head whose gmod/gate status already exists is not gated again",
+            "check": "skip-gated"
+          },
+          {
+            "text": "a head with no gate status is gated as before",
+            "check": "skip-gated"
+          }
+        ],
+        "after": [
+          "ci-change-job"
+        ]
+      },
+      {
+        "id": "doctor-catch-up-path",
+        "phase": "fixes",
+        "goal": "doctor says how caught-up branches get checked",
+        "brief": "In lib/setup.mjs doctor (GitHub): report which catch-up path is in use — the GitHub App (app-id/app-key in the workflow, so its pushes start runs) or repository_dispatch (the workflow takes gmod events) — and flag neither as ✗ with its fix (gmod setup). Gitea and GitLab are unchanged.",
+        "files": [
+          "lib/setup.mjs"
+        ],
+        "tests": [
+          "test/doctor-catch-up.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "doctor names the GitHub App path when the workflow has app keys",
+            "check": "doctor-catch-up"
+          },
+          {
+            "text": "doctor names repository_dispatch otherwise, and flags a workflow with neither",
+            "check": "doctor-catch-up"
+          }
+        ],
+        "after": [
+          "setup-runs-on",
+          "catch-up-checks"
+        ]
+      },
+      {
+        "id": "npm-test-all",
+        "phase": "fixes",
+        "goal": "npm test runs every test file",
+        "brief": "package.json's test script lists files by hand, so setup-runs-on, commit-files, pr-status, catch-up, ci-change-job (and future) tests never run in CI. Run every test/*.test.mjs (review-live skips itself without a key). Add test/suite.test.mjs asserting the script covers every test/*.test.mjs on disk. test/cli.test.mjs: 'a plan can start from nothing' sets user.email but no user.name, so it fails on a runner with no global git identity (the gate's); give it a name.",
+        "files": [
+          "package.json"
+        ],
+        "tests": [
+          "test/suite.test.mjs",
+          "test/cli.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "npm test's script covers every test/*.test.mjs",
+            "check": "suite-list"
+          },
+          {
+            "text": "the whole suite passes",
+            "check": "suite"
+          }
+        ],
+        "after": [
+          "setup-runs-on",
+          "commit-only-job-files",
+          "ci-change-job",
+          "pr-status-github",
+          "catch-up-checks",
+          "skip-gated-head",
+          "doctor-catch-up-path"
+        ]
+      },
+      {
+        "id": "release-1-5-0",
+        "phase": "fixes",
+        "goal": "Release gmod 1.5.0 so repos can upgrade",
+        "brief": "Bump package.json, package-lock.json and .claude-plugin/plugin.json to 1.5.0 and start CHANGELOG.md with a 1.5.0 entry listing the Fixes phase. Once it lands, the v1.5.0 tag is pushed on that commit (image.yml checks it matches package.json), which is what gmod ci upgrade looks for.",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "CHANGELOG.md"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and plugin.json all say 1.5.0, and CHANGELOG.md has a 1.5.0 entry",
+            "check": "release"
+          }
+        ],
+        "after": [
+          "npm-test-all",
+          "bash-hook-no-rewrite",
+          "approve-anywhere",
+          "agent-hook-no-rewrite",
+          "commit-alone"
+        ]
+      },
+      {
+        "id": "bash-hook-no-rewrite",
+        "phase": "fixes",
+        "goal": "The Bash hook gates commits without rewriting commands",
+        "files": [
+          "hooks/register.tsx",
+          "hooks/shell.ts"
+        ],
+        "tests": [
+          "test/shell.test.ts",
+          "test/mod.test.tsx"
+        ],
+        "brief": "hooks/register.tsx:328 puts a git() shell function in front of every Bash command whose text contains the word \"commit\" (gated(), line 107). Auto mode reviewed the original command, sees a different one, and gives no verdict, so calls have to be sent again; harmless commands like `grep commit` are rewritten too. Instead: a parser in hooks/shell.ts (beside movesClaims etc.) finds whether the command runs `git commit` and in which directory (`git -C dir commit`, `cd dir && git commit`, global options skipped as gated() does today). If it does, the hook runs `gmod gate-commit --dir <dir>` itself before next(): a refusal becomes deny with the gate's text, a pass runs the command exactly as written. Every other command runs unchanged. Remove gated(). Not in scope: commits hidden inside scripts or make targets (the shell function caught those; a git pre-commit hook could later), and the Edit/Write guards, which never rewrite.",
+        "done_when": [
+          {
+            "text": "a command that only mentions commit, or runs no git commit, reaches the shell exactly as written",
+            "check": "mod"
+          },
+          {
+            "text": "git commit and git -C <dir> commit run the commit gate in the hook for that dir: a refusal denies the call, a pass runs the command unchanged",
+            "check": "mod"
+          },
+          {
+            "text": "a command that runs git commit and also anything but cd and git (an edit, eval, a function) is refused, so what is committed is what the gate saw",
+            "check": "mod"
+          }
+        ]
+      },
+      {
+        "id": "approve-anywhere",
+        "phase": "fixes",
+        "goal": "Approving works from any branch, even a job's",
+        "files": [
+          "lib/core.mjs",
+          "lib/adr.mjs",
+          "lib/ci.mjs",
+          "bin/gmod.mjs"
+        ],
+        "tests": [
+          "test/approve-anywhere.test.mjs",
+          "test/cli.test.mjs"
+        ],
+        "brief": "approve (lib/core.mjs:1186) writes .gmod/plan.json and commits it on the checked-out branch, so it refuses a gmod/ job branch (line 1191); adr accept does the same (lib/adr.mjs:145). A person approving from a session that is working a job (its folder on gmod/<job>, or a job worktree) is refused every time. Instead, build the decision commit off the checkout: on main's tip (local main, or origin/main when that is ahead), with a temporary index (read-tree, hash-object, update-index, write-tree, commit-tree), and hand that commit to publishDecision (lib/ci.mjs:591), which today pushes HEAD, so it pushes the given commit as gmod/plan-<sha> / the decision branch. The proposal's base is checked against the plan in that main commit, not the job branch's copy. The checkout, its index and its branch are never touched; when the checkout is on main itself, it still moves to the new commit as today. test/cli.test.mjs ('the agent drafts the plan, a person approves it, and it lands alone', line ~429) asserts that approve on a job's branch is refused; rewrite that part so approve on a job's branch succeeds and leaves the checkout alone, keeping its approve-from-main path. Not in scope: the pane's wording, and plan branches other than main.",
+        "done_when": [
+          {
+            "text": "approve on a job's branch commits the plan on main's tip, publishes it, and leaves the checkout, index and branch as they were",
+            "check": "approve-branch"
+          },
+          {
+            "text": "approve on main behaves as before",
+            "check": "approve-main"
+          },
+          {
+            "text": "adr accept on a job's branch works the same way",
+            "check": "adr-branch"
+          }
+        ]
+      },
+      {
+        "id": "agent-hook-no-rewrite",
+        "phase": "fixes",
+        "goal": "Subagent prompts are never changed by gmod's hook",
+        "after": [
+          "bash-hook-no-rewrite",
+          "commit-alone"
+        ],
+        "files": [
+          "hooks/register.tsx"
+        ],
+        "tests": [
+          "test/mod.test.tsx"
+        ],
+        "brief": "hooks/register.tsx ~line 336: in a governed repository, an Agent call whose prompt lacks FOR_SUBAGENTS gets it appended (next({ ...e, prompt: e.prompt + FOR_SUBAGENTS })). Auto mode reviewed the original prompt, sees a changed one and gives no verdict, so the call has to be sent again. Instead, deny such a call with a message that says the subagent needs gmod's routine and quotes FOR_SUBAGENTS to add to the prompt verbatim; a prompt that already carries it passes unchanged, as today. Ungoverned repositories: unchanged. With this and bash-hook-no-rewrite, no gmod hook changes a tool call's input. Not in scope: the routine's wording.",
+        "done_when": [
+          {
+            "text": "in a governed repository, an Agent prompt without the routine is refused with the routine to add, and nothing runs",
+            "check": "mod"
+          },
+          {
+            "text": "a prompt that carries the routine, or any Agent call in an ungoverned repository, runs exactly as written",
+            "check": "mod"
+          }
+        ]
+      },
+      {
+        "id": "commit-alone",
+        "phase": "fixes",
+        "goal": "A commit bundled with file changes is refused",
+        "files": [
+          "hooks/register.tsx",
+          "hooks/shell.ts"
+        ],
+        "tests": [
+          "test/shell.test.ts",
+          "test/mod.test.tsx"
+        ],
+        "brief": "bash-hook-no-rewrite landed (PR #17) before its third criterion's code, when the npx check let its gate pass: the commit gate now runs in the hook before the command, so `echo x >> f && git commit -am x` commits what the gate never saw. Add commitsAlone(cmd) to hooks/shell.ts: a command that runs git commit may beside it only cd/pushd/popd and git add/commit/status/diff/log/show/rev-parse, with no redirection into a file and no $(…) beyond cat/printf (heredoc messages); a commit inside eval, sh/bash -c, xargs, source or a shell function is refused. The hook denies such a command with 'a commit runs on its own' before gating. The reader keeps heredoc bodies as one word and reads 2>&1 / &> as redirections. The code is written on gmod/bash-hook-no-rewrite (PR #23, refused because that job is done); carry it over.",
+        "done_when": [
+          {
+            "text": "a command that runs git commit and also anything but cd and quiet git (an edit, eval, sh -c, a function) is refused before it runs",
+            "check": "mod"
+          },
+          {
+            "text": "a commit with git add, cd, a heredoc message or 2>&1 still runs exactly as written",
+            "check": "mod"
+          }
+        ]
+      },
+      {
+        "id": "managed-gate",
+        "phase": "managed-guard",
+        "goal": "The gate lands a managed switch like a plan change",
+        "files": [
+          "lib/core.mjs",
+          "test/managed-gate.test.mjs"
+        ],
+        "tests": [
+          "test/managed-gate.test.mjs"
+        ],
+        "brief": "gmod manage on|off commits .gmod/managed.json alone on a gmod/managed-<on|off>-<sha> branch (lib/managed.mjs, PR #32), but core.verify has no case for it: it reads the branch as a job named managed-on-<sha> and refuses it. Teach verify to judge a pull request that changes only .gmod/managed.json as a person's decision, the way it judges a plan or ADR change: it travels alone (mixed with any other file it is refused), and it gets the governance review. Don't change how plan, ADR, CI or job pull requests are judged.",
+        "done_when": [
+          {
+            "text": "a pull request changing only .gmod/managed.json passes the gate as a decision",
+            "check": "managed-gate"
+          },
+          {
+            "text": "a pull request mixing .gmod/managed.json with any other file is refused",
+            "check": "managed-gate"
+          },
+          {
+            "text": "the whole suite passes",
+            "check": "suite"
+          }
+        ]
+      },
+      {
+        "id": "managed-hook",
+        "phase": "managed-guard",
+        "goal": "An agent's shell cannot run gmod manage on or off",
+        "files": [
+          "hooks/shell.ts",
+          "test/shell.test.ts"
+        ],
+        "tests": [
+          "test/shell.test.ts"
+        ],
+        "brief": "decidesPlan in hooks/shell.ts refuses an agent running gmod approve/reject/adr accept from its shell, but not gmod manage on|off, and an agent at the keyboard commits as the person, so lib/managed.mjs's identity check can't catch it. Extend decidesPlan to match gmod manage on and gmod manage off; plain gmod manage and gmod manage status (read-only) must still run.",
+        "done_when": [
+          {
+            "text": "gmod manage on and gmod manage off from an agent's shell are refused",
+            "check": "mod"
+          },
+          {
+            "text": "gmod manage and gmod manage status still run",
+            "check": "mod"
+          }
+        ]
+      },
+      {
+        "id": "managed-review",
+        "phase": "managed-guard",
+        "after": [
+          "managed-gate",
+          "managed-hook"
+        ],
+        "goal": "The reviewer reviews managed switches; the refusal names them",
+        "files": [
+          "ci/review.mjs",
+          "hooks/register.tsx",
+          "test/review.test.mjs",
+          "test/mod.test.tsx"
+        ],
+        "tests": [
+          "test/review.test.mjs",
+          "test/mod.test.tsx"
+        ],
+        "brief": "Two loose ends from managed-gate and managed-hook. (1) ci/review.mjs (~line 133) decides governance with f === core.PLAN || adr prefix || core.isCiFile(f), so a pull request changing only .gmod/managed.json gets 'skipped (no job named)': the gate passes it and nothing reviews it. Count core.MANAGED_SWITCH as governance too. (2) hooks/register.tsx (~line 339): when decidesPlan refuses gmod manage on|off, the agent is told 'approving or rejecting the plan is the person's decision'; name managed mode for those commands (shell.ts exports switchesManaged). Approve/reject wording stays as is.",
+        "done_when": [
+          {
+            "text": "a pull request changing only .gmod/managed.json gets the governance review",
+            "check": "review"
+          },
+          {
+            "text": "an agent refused gmod manage on|off is told it is the person's managed-mode decision",
+            "check": "mod"
+          },
+          {
+            "text": "the whole suite passes",
+            "check": "suite"
+          }
+        ]
+      },
+      {
+        "id": "release-1-6-0",
+        "phase": "managed-guard",
+        "goal": "Release gmod 1.6.0 so Skiff can use the new commands",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "CHANGELOG.md",
+          "test/release.test.mjs"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "after": [
+          "managed-review"
+        ],
+        "brief": "Bump to 1.6.0 as release-1-5-0 did: `npm version 1.6.0 --no-git-tag-version` (package.json, package-lock.json root and packages[\"\"]), plugin.json by hand, and point test/release.test.mjs at 1.6.0. Add a CHANGELOG.md 1.6.0 entry above 1.5.0, plain-English impact first with a few tech details (commands, files, PR numbers): gmod state/signals/capabilities --json for faces like Skiff (#29, #30, #31); the managed-mode switch, person-only, gated and reviewed (#32, #34, #35, #37); the pane's Needs-you now comes from lib/signals.mjs. After landing, the person tags v1.6.0 on the landed commit and publishes the release.",
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and plugin.json all say 1.6.0, and CHANGELOG.md has a 1.6.0 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "ci-gmod-1-6-0",
+        "phase": "upkeep",
+        "goal": "CI runs gmod 1.6.0 instead of 1.4.7",
+        "files": [
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [],
+        "brief": "Change `uses: soundheart-studios/gmod@v1.4.7` to `@v1.6.0` in .github/workflows/gmod.yml (line 16), nothing else. This brings 1.5.0's CI fixes (catch-up dispatch once per commit, no double gate) and 1.6.0's managed-switch gate and review into CI. It lands as a CI change made by a job (CI files only).",
+        "done_when": [
+          {
+            "text": "the gmod workflow uses soundheart-studios/gmod@v1.6.0",
+            "check": "ci-pin"
+          }
+        ]
+      },
+      {
+        "id": "decision-words",
+        "phase": "upkeep",
+        "goal": "The hook refuses decisions, not commands that mention them",
+        "files": [
+          "hooks/shell.ts",
+          "hooks/register.tsx",
+          "test/shell.test.ts",
+          "test/mod.test.tsx"
+        ],
+        "tests": [
+          "test/shell.test.ts",
+          "test/mod.test.tsx"
+        ],
+        "brief": "decidesPlan in hooks/shell.ts still matches approve/reject/accept with a regex anywhere in the command, so a read-only `grep 'gmod approve' test/mod.test.tsx` was refused (seen in managed-review). Read approve/reject/adr accept word by word with the same quote-aware reader switchesManaged already uses, so only a real gmod approve/reject/adr accept command is refused. Export switchesManaged (or a decision-kind helper) and use it in hooks/register.tsx instead of the APPROVES regex copied there in managed-review. Refusal wording stays as is.",
+        "done_when": [
+          {
+            "text": "a command that only mentions gmod approve, reject or adr accept (grep, echo, a commit message) runs",
+            "check": "mod"
+          },
+          {
+            "text": "gmod approve, gmod reject and gmod adr accept run from an agent's shell are still refused, with the same words",
+            "check": "mod"
+          }
+        ]
+      },
+      {
+        "id": "fast-read",
+        "phase": "upkeep",
+        "goal": "Reading gmod stays fast with many worktrees",
+        "brief": "board() in lib/core.mjs visits every git worktree. Each leftover worktree of a job that already landed still costs about 8 git calls (proof, git log main..HEAD, merge-base, and movedFor, which runs mainRef and a full git log of main through doneJobs), then the result is thrown away. ~/gmod has 22 such worktrees: state --json --no-sync makes ~200 git calls and takes 3.5s, which makes Skiff time out. Skip a worktree whose claimed job is already done on main before any of that work, and work out mainRef and the done set once per board() and hand them to movedFor. The output of state, signals and status must not change.",
+        "files": [
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/fast-read.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "with 10 worktrees of landed jobs, gmod state --json --no-sync runs at most 25 git commands",
+            "check": "fast-read"
+          },
+          {
+            "text": "state and signals print the same as before for a repository with landed, claimed and stuck worktrees",
+            "check": "fast-read"
+          },
+          {
+            "text": "the existing test suite passes",
+            "check": "suite"
+          }
+        ]
+      },
+      {
+        "id": "release-1-6-1",
+        "phase": "upkeep",
+        "goal": "Release gmod 1.6.1 with the faster reads",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "CHANGELOG.md",
+          "test/release.test.mjs"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "after": [
+          "fast-read"
+        ],
+        "brief": "Bump to 1.6.1 as release-1-6-0 did: `npm version 1.6.1 --no-git-tag-version` (package.json, package-lock.json root and packages[\"\"]), plugin.json by hand, and point test/release.test.mjs at 1.6.1. Add a short CHANGELOG.md 1.6.1 entry above 1.6.0, plain-English impact first: gmod state, signals and status read much faster in a repository with many leftover worktrees, because worktrees of jobs that already landed are no longer walked against main, and the git directory is asked once per read (#44); output unchanged. The release test asks for at least one bullet for a patch release. After landing, the person tags v1.6.1 on the landed commit.",
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and plugin.json all say 1.6.1, and CHANGELOG.md has a 1.6.1 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "ci-gmod-1-6-1",
+        "phase": "upkeep",
+        "goal": "CI runs gmod 1.6.1 instead of 1.6.0",
+        "files": [
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [],
+        "after": [
+          "release-1-6-1"
+        ],
+        "brief": "Change `uses: soundheart-studios/gmod@v1.6.0` to `@v1.6.1` in .github/workflows/gmod.yml (line 16), nothing else. Brings the faster state/signals/status reads (#44) into CI. It lands as a CI change made by a job (CI files only).",
+        "done_when": [
+          {
+            "text": "the gmod workflow uses soundheart-studios/gmod@v1.6.1",
+            "check": "ci-pin-1-6-1"
+          }
+        ]
+      },
+      {
+        "id": "manage-pr",
+        "phase": "upkeep",
+        "goal": "gmod manage on/off opens its own pull request",
+        "files": [
+          "lib/ci.mjs",
+          "test/ci.test.mjs"
+        ],
+        "tests": [
+          "test/ci.test.mjs"
+        ],
+        "brief": "`gmod manage on` commits .gmod/managed.json and pushes gmod/managed-on-<sha>, then publishDecision → openPr refuses: prKind (lib/ci.mjs ~512) only knows plan, adr and ci, so a branch that changes only the managed switch is sorted as a job and openPr looks for a commit titled \"managed-on-<sha>:\". Seen for real on skiff (PR #32 had to be opened by hand). Fix: prKind returns \"managed\" when the branch changes core.MANAGED_SWITCH, so openPr names no job and titles the PR by its commit (\"managed: on\"), like plan, ADR and CI changes. The gate already checks the switch travels alone (core.mjs ~874); leave it. Test in test/ci.test.mjs, modelled on the GitHub openPr test with a fake GMOD_GH: publishDecision on a branch whose only commit is \"managed: on\" adding .gmod/managed.json opens a PR titled \"managed: on\" with kind \"managed\", and never calls pr merge.",
+        "done_when": [
+          {
+            "text": "publishing a managed-mode switch opens a pull request titled by its commit",
+            "check": "ci-tests"
+          }
+        ]
+      },
+      {
+        "id": "release-1-6-2",
+        "phase": "upkeep",
+        "goal": "Release gmod 1.6.2 with the managed-switch PR fix",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "CHANGELOG.md",
+          "test/release.test.mjs"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "after": [
+          "manage-pr"
+        ],
+        "brief": "Bump to 1.6.2 as release-1-6-1 did: `npm version 1.6.2 --no-git-tag-version`, plugin.json by hand, test/release.test.mjs at 1.6.2 (at least one bullet). CHANGELOG.md 1.6.2 entry above 1.6.1, plain English first: `gmod manage on` and `off` open their pull request again; before, they committed and pushed the switch but refused to open the PR, asking for a job commit that a switch never has (#50). After landing, tag v1.6.2, publish the GitHub release, and move the global pin and the CI uses: lines.",
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and plugin.json all say 1.6.2, and CHANGELOG.md has a 1.6.2 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "ci-gmod-1-6-2",
+        "phase": "upkeep",
+        "goal": "CI runs gmod 1.6.2 instead of 1.6.1",
+        "files": [
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [],
+        "after": [
+          "release-1-6-2"
+        ],
+        "brief": "Change `uses: soundheart-studios/gmod@v1.6.1` to `@v1.6.2` in .github/workflows/gmod.yml (line 16), nothing else. It lands as a CI change made by a job (CI files only).",
+        "done_when": [
+          {
+            "text": "the gmod workflow uses soundheart-studios/gmod@v1.6.2",
+            "check": "ci-pin-1-6-2"
+          }
+        ]
+      },
+      {
+        "id": "surfaces-doc",
+        "phase": "surfaces",
+        "goal": "One page says what every surface can rely on",
+        "brief": "Add docs/surfaces.md, the surfaces contract: the surfaces table and the five items (stamp, shared vs local state, gmod decide, stable signal ids, versioning), plus core vs managed. The draft is ready to copy from the planning session's scratchpad (surfaces.md); it follows the ADR \"What gmod shares and what stays local\". Link it from docs/reference.md. The test keeps the page honest: it names every command and shared ref the contract promises.",
+        "files": [
+          "docs/surfaces.md",
+          "docs/reference.md"
+        ],
+        "tests": [
+          "test/surfaces-doc.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "docs/surfaces.md names the commands capabilities, state, signals, stamp and decide, and the refs refs/gmod/proposal, refs/gmod/adr-drafts and refs/gmod/runs",
+            "check": "surfaces-doc"
+          },
+          {
+            "text": "docs/reference.md links to docs/surfaces.md",
+            "check": "surfaces-doc"
+          }
+        ]
+      },
+      {
+        "id": "stamp",
+        "phase": "surfaces",
+        "goal": "One stamp moves whenever anything a surface shows changes",
+        "brief": "New lib/stamp.mjs: a counter in <git-common-dir>/gmod/stamp, bumped (write temp file, rename) by every gmod write a signal or state depends on: proposal save/approve/reject, ADR draft save/accept/reject, check runs (evidence), claim, release, and syncClaims/syncMain when they move a ref. stamp(root) returns \"<counter>-<hash8>\", the hash over the tips of main (local and origin) and every refs/gmod/* from one for-each-ref, so a plain git fetch moves it too. `gmod stamp` prints it (fast: no plan read, no board); state --json and signals --json carry it as `stamp`; capabilities lists `stamp` in commands. Additive to protocol v1.",
+        "files": [
+          "lib/stamp.mjs",
+          "lib/core.mjs",
+          "lib/adr.mjs",
+          "lib/state.mjs",
+          "lib/capabilities.mjs",
+          "bin/gmod.mjs"
+        ],
+        "tests": [
+          "test/stamp.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "drafting a job, recording a check run, and claiming each change gmod stamp; reading state or signals does not",
+            "check": "stamp"
+          },
+          {
+            "text": "a fetch that moves refs/gmod/* or origin's main changes the stamp without gmod writing",
+            "check": "stamp"
+          },
+          {
+            "text": "state --json and signals --json carry the same stamp gmod stamp prints, and capabilities lists stamp",
+            "check": "stamp"
+          }
+        ],
+        "after": [
+          "empty-proposal"
+        ]
+      },
+      {
+        "id": "shared-proposal",
+        "phase": "surfaces",
+        "goal": "Every clone sees the same plan proposal",
+        "brief": "Move the proposal from <git-common-dir>/gmod/proposal.json to refs/gmod/proposal: a commit (gmod identity, empty parents or the previous version as parent) whose tree holds proposal.json. New lib/shared.mjs holds the ref read/write/push helpers the next jobs reuse. Writes push with --force-with-lease on the tip they read; a lost race fetches, re-applies the same edit, and retries a few times, never overwriting. Approve and reject delete the ref locally and on origin. Reading fetches refs/gmod/proposal alongside claims (one fetch). An existing proposal.json from 1.6 is migrated to the ref on first read. No remote: the ref is local only. lib/receive.mjs (Gitea pre-receive) lets refs/gmod/proposal move, unlike claims.",
+        "files": [
+          "lib/shared.mjs",
+          "lib/core.mjs",
+          "lib/receive.mjs"
+        ],
+        "tests": [
+          "test/shared-proposal.test.mjs"
+        ],
+        "after": [
+          "stamp"
+        ],
+        "done_when": [
+          {
+            "text": "a job drafted in one clone shows in another clone's proposal after a read",
+            "check": "shared-proposal"
+          },
+          {
+            "text": "two clones drafting at once both keep their edits; neither overwrites the other",
+            "check": "shared-proposal"
+          },
+          {
+            "text": "approving or rejecting in one clone removes the proposal everywhere",
+            "check": "shared-proposal"
+          },
+          {
+            "text": "a 1.6 proposal.json is carried over to the ref",
+            "check": "shared-proposal"
+          }
+        ]
+      },
+      {
+        "id": "shared-adr-drafts",
+        "phase": "surfaces",
+        "goal": "Every clone sees the same ADR drafts",
+        "brief": "Move ADR drafts from <git-common-dir>/gmod/adr-drafts.json to one ref per draft, refs/gmod/adr-drafts/<slug>, using lib/shared.mjs. One ref each, so drafts never contend. Accept and reject delete the ref locally and on origin. Reads fetch refs/gmod/adr-drafts/* in the same fetch as claims and the proposal: that fetch lives in syncClaims in lib/core.mjs (SHARED_NAMES), so core gains the adr-drafts refspec and reconciles each draft ref. An existing adr-drafts.json from 1.6 is migrated on first read. lib/receive.mjs lets these refs move (it already passes every ref outside refs/gmod/claims/).",
+        "files": [
+          "lib/adr.mjs",
+          "lib/shared.mjs",
+          "lib/receive.mjs",
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/shared-adr-drafts.test.mjs"
+        ],
+        "after": [
+          "shared-proposal"
+        ],
+        "done_when": [
+          {
+            "text": "an ADR drafted in one clone is listed by gmod adr drafts in another",
+            "check": "shared-adr-drafts"
+          },
+          {
+            "text": "accepting or rejecting in one clone removes the draft everywhere",
+            "check": "shared-adr-drafts"
+          },
+          {
+            "text": "a 1.6 adr-drafts.json is carried over to refs",
+            "check": "shared-adr-drafts"
+          }
+        ]
+      },
+      {
+        "id": "shared-runs",
+        "phase": "surfaces",
+        "goal": "Everyone sees which jobs are red, not only their worker",
+        "brief": "After each check run, publish the job's latest verdict to refs/gmod/runs/<job>: a commit whose message is JSON { job, pass, failing (criteria texts), checks (checksKey), by, at, head }. Force-pushed by the claim holder, best effort: a failed or absent push never fails the check. Full evidence stays local. board/states read these refs for jobs claimed elsewhere, so a job red on another machine is stalled here too and gives its signal. sweep deletes runs refs of jobs done on main, with their claims. The gate (gmod verify, ci/) never reads them: a test proves verify's result is the same with a forged green runs ref.",
+        "files": [
+          "lib/core.mjs",
+          "lib/shared.mjs",
+          "lib/receive.mjs"
+        ],
+        "tests": [
+          "test/shared-runs.test.mjs"
+        ],
+        "after": [
+          "shared-adr-drafts"
+        ],
+        "done_when": [
+          {
+            "text": "a job left red in one clone gives its unstick signal in another clone",
+            "check": "shared-runs"
+          },
+          {
+            "text": "a check run still records and passes with no remote or a failing push",
+            "check": "shared-runs"
+          },
+          {
+            "text": "sweep removes the runs ref of a job done on main",
+            "check": "shared-runs"
+          },
+          {
+            "text": "gmod verify gives the same verdict with a forged green runs ref",
+            "check": "shared-runs"
+          }
+        ]
+      },
+      {
+        "id": "signal-ids",
+        "phase": "surfaces",
+        "goal": "The same signal has the same id on every machine",
+        "brief": "Signal ids are already a hash of their cause; prove they hold across clones now that state is shared, and fix any cause that depends on the clone. Keep today's causes ({proposal: first-drafted at}, {adr: slug}, {stuck: job}, {moved: job, level}) so 1.6 ids don't change. Add `rev` to the proposal signal: a short hash of the proposal's content, changing on every edit while the id stays. Additive to protocol v1.",
+        "files": [
+          "lib/signals.mjs",
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/signal-ids.test.mjs"
+        ],
+        "after": [
+          "shared-runs"
+        ],
+        "done_when": [
+          {
+            "text": "two clones of one remote give identical ids for a proposal, an ADR draft and a red job",
+            "check": "signal-ids"
+          },
+          {
+            "text": "editing the proposal keeps its signal id and changes its rev",
+            "check": "signal-ids"
+          },
+          {
+            "text": "ids for the recorded 1.6 cases are unchanged",
+            "check": "signal-ids"
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "phase": "surfaces",
+        "goal": "Any surface can decide with one command, people only",
+        "brief": "New lib/decide.mjs and `gmod decide <signal-id> <action> [--rev r] [--note text] [--via surface] [--json]`. Finds the signal by id; refuses an action not in its actions. proposal: approve | ask-changes (stores the note on the shared proposal for the agent, as the pane's Ask for changes does) | reject; --rev must match or it refuses (changed since seen). ADR draft: accept | reject. unstick signals: does nothing, answers with the command to run. Only a person: refuse under gmod's agent identity (isAgent) or an agent environment (CLAUDECODE, CLAUDE_CODE_ENTRYPOINT, CODEX_* , PI_AGENT, GMOD_AGENT, CI); with a TTY, ask the person to type the signal id back; without one, require --via. Plan, ADR and managed decision commits get `Decided-By: <who>` and `Decided-Via: <cli|pane|skiff|…>` trailers (approve and adr accept too). hooks/shell.ts treats `gmod decide` as a person's decision, like approve. capabilities lists decide. docs/limits.md says plainly what the agent check can't stop.",
+        "files": [
+          "lib/decide.mjs",
+          "lib/core.mjs",
+          "lib/adr.mjs",
+          "lib/managed.mjs",
+          "lib/capabilities.mjs",
+          "bin/gmod.mjs",
+          "hooks/shell.ts",
+          "docs/limits.md"
+        ],
+        "tests": [
+          "test/decide.test.mjs",
+          "test/shell.test.ts"
+        ],
+        "after": [
+          "signal-ids"
+        ],
+        "done_when": [
+          {
+            "text": "decide approves a proposal and accepts an ADR draft by signal id, and the commits carry Decided-By and Decided-Via",
+            "check": "decide"
+          },
+          {
+            "text": "decide refuses a stale --rev, an action the signal doesn't offer, and any run under an agent identity or environment",
+            "check": "decide"
+          },
+          {
+            "text": "decide --json prints the outcome and the new stamp",
+            "check": "decide"
+          },
+          {
+            "text": "the mod's hook refuses gmod decide from an agent's shell",
+            "check": "mod"
+          }
+        ]
+      },
+      {
+        "id": "release-1-7-0",
+        "phase": "release-1-7",
+        "goal": "Release gmod 1.7.0 with the whole surfaces contract",
+        "brief": "Bump to 1.7.0 as release-1-6-2 did: `npm version 1.7.0 --no-git-tag-version`, plugin.json by hand, test/release.test.mjs at 1.7.0 (at least one bullet). CHANGELOG.md 1.7.0 entry above 1.6.2, plain English first: one stamp to watch, proposals, ADR drafts and red jobs shared through refs/gmod, gmod decide for every surface, stable ids; protocol still v1. After landing, tag v1.7.0, publish the GitHub release, then bump every pin together: ~/.local/bin/gmod, ~/.claude/settings.json, CI uses: lines, Skiff.",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "CHANGELOG.md",
+          "test/release.test.mjs"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and plugin.json all say 1.7.0, and CHANGELOG.md has a 1.7.0 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "ci-gmod-1-7-0",
+        "phase": "release-1-7",
+        "goal": "CI runs gmod 1.7.0 instead of 1.6.2",
+        "brief": "Change `uses: soundheart-studios/gmod@v1.6.2` to `@v1.7.0` in .github/workflows/gmod.yml, nothing else. It lands as a CI change made by a job (CI files only).",
+        "files": [
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [],
+        "after": [
+          "release-1-7-0"
+        ],
+        "done_when": [
+          {
+            "text": "the gmod workflow uses soundheart-studios/gmod@v1.7.0",
+            "check": "ci-pin-1-7-0"
+          }
+        ]
+      },
+      {
+        "id": "empty-proposal",
+        "phase": "surfaces",
+        "goal": "No empty plan proposals, and a clear word if one exists",
+        "brief": "Two rough edges in lib/core.mjs found landing the 1.7 plan. (1) describeProposal calls draft(), which starts a fresh proposal when none is pending, so describing after an approve leaves an empty proposal behind: refuse instead (\"there is no proposal to describe\"). (2) approve on a proposal that changes nothing runs git commit on an unchanged plan and fails with a raw git error (\"git commit -q -m plan: no change\"): refuse before writing, with \"the proposal changes nothing: reject it\", and the proposal card/signal offers reject only (ready is false for an empty diff).",
+        "files": [
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/empty-proposal.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "describing with no proposal pending is refused and creates no proposal",
+            "check": "empty-proposal"
+          },
+          {
+            "text": "approving a proposal that changes nothing is refused in plain words and commits nothing",
+            "check": "empty-proposal"
+          },
+          {
+            "text": "an empty proposal is not ready, so its signal offers no approve",
+            "check": "empty-proposal"
+          }
+        ]
+      },
+      {
+        "id": "decision-pr-title",
+        "phase": "surfaces",
+        "goal": "A decision's pull request is titled by its own commit",
+        "brief": "openPr in lib/ci.mjs titles a plan, ADR, managed or CI pull request by subjects.at(-1): the oldest commit on the branch past origin/main. When local main holds an earlier decision that hasn't landed yet, that is the wrong commit: #56 (the 1.7 plan) was titled with ADR 0002's subject, #57 with the previous plan change's. Title it by the branch tip's own subject (the decision just made). Jobs keep their current rule.",
+        "files": [
+          "lib/ci.mjs"
+        ],
+        "tests": [
+          "test/decision-pr-title.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a plan change committed on top of an unlanded ADR commit opens its pull request titled with the plan commit's subject",
+            "check": "decision-pr-title"
+          }
+        ]
+      },
+      {
+        "id": "pane-via",
+        "phase": "follow-ups",
+        "goal": "Decisions made in the pane say they came from the pane",
+        "brief": "Since 1.7 every decision commit carries Decided-Via; the pane's own calls to gmod approve, gmod reject and gmod adr accept|reject (hooks/register.tsx: the /gmod approve command around line 380, and the card buttons' decide() for the proposal and for ADR drafts) don't pass --via, so they record `cli`. Pass `--via pane` on those calls. Nothing else changes.",
+        "files": [
+          "hooks/register.tsx"
+        ],
+        "tests": [
+          "test/mod.test.tsx"
+        ],
+        "done_when": [
+          {
+            "text": "approving and accepting from the pane run gmod with --via pane",
+            "check": "mod"
+          }
+        ]
+      },
+      {
+        "id": "test-signing",
+        "phase": "follow-ups",
+        "goal": "Tests pass locally even with global commit signing on",
+        "brief": "Test repositories inherit the person's global git config; with commit.gpgsign on, gpg fails under the parallel suite (\"Cannot allocate memory\") and random tests fail locally (CI doesn't sign). Add test/setup.mjs, loaded by npm test with node --import, that turns signing off for every git the tests run through git's environment config (GIT_CONFIG_COUNT / GIT_CONFIG_KEY_n / GIT_CONFIG_VALUE_n: commit.gpgsign=false, tag.gpgsign=false), which overrides a repository's own config. Don't change how gmod itself signs anything.",
+        "files": [
+          "package.json",
+          "test/setup.mjs"
+        ],
+        "tests": [
+          "test/test-signing.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "under the test setup, a commit in a repository configured to sign with a failing gpg program still succeeds",
+            "check": "test-signing"
+          },
+          {
+            "text": "npm test loads the setup",
+            "check": "test-signing"
+          }
+        ]
+      },
+      {
+        "id": "hook-words",
+        "phase": "follow-ups",
+        "goal": "The hook refuses git and gmod commands, not text",
+        "files": [
+          "hooks/shell.ts",
+          "test/shell.test.ts"
+        ],
+        "tests": [
+          "test/shell.test.ts"
+        ],
+        "brief": "Seen in Skiff on 1.7.0: agents were refused for edits in their own job's files and then redid them with Edit. (a) movesClaims in hooks/shell.ts matches the whole command: any mention of the shared refs plus the word push, tag or replace anywhere is refused (a sed whose new text mentions them, a python heredoc about git ls-remote, even a script that only imports shell.ts). Read it like decision(): a git command (optionally -C dir) whose subcommand is update-ref, push, branch -D, tag or replace, with an argument under the shared refs, also through sh -c/eval as decision() does. (b) decision() still reads backticks and $(...) inside a quoted heredoc body, so a doc written with cat > a.md <<'EOF' that shows a decide command in backticks is refused; a quoted heredoc's body is text. An unquoted heredoc's $(...) does run, so it stays read, as does a shell reading the heredoc (sh <<EOF). Refusal wording unchanged.",
+        "done_when": [
+          {
+            "text": "text that mentions the shared refs with push, tag or replace (sed text, a heredoc, a comment, git ls-remote) runs; git push, update-ref, branch -D, tag or replace on them is still refused, also through sh -c",
+            "check": "mod"
+          },
+          {
+            "text": "backticks or $(...) naming a gmod decision inside a quoted heredoc body run; inside an unquoted heredoc or sh <<EOF they are still refused",
+            "check": "mod"
+          }
+        ]
+      },
+      {
+        "id": "mod-version",
+        "phase": "follow-ups",
+        "after": [
+          "pane-via"
+        ],
+        "goal": "The pane says to restart when gmod was upgraded",
+        "files": [
+          "hooks/register.tsx",
+          "hooks/version.ts",
+          "docs/setup.md",
+          "test/mod.test.tsx"
+        ],
+        "tests": [
+          "test/mod.test.tsx"
+        ],
+        "brief": "After the pin moved to 1.7.0, an open Claude Code session kept the 1.6.2 mod: the pane's approve said there was no proposal while gmod proposal (1.7) showed it, and its drafting tools couldn't see the proposal either. The mod compares its own version (its .claude-plugin/plugin.json) with the gmod CLI's (gmod version, once per session, best effort: no CLI or an error means no notice). When the CLI is newer, the pane shows 'gmod X is installed: restart Claude Code to load it', and a mod refusal that finds nothing to decide or edit (no proposal, no draft) adds the same line. docs/setup.md's upgrade steps end with restarting Claude Code. After pane-via since both change hooks/register.tsx.",
+        "done_when": [
+          {
+            "text": "with a newer gmod CLI than the mod, the pane and an empty /gmod approve say to restart Claude Code; with the same version, or no CLI, nothing is added",
+            "check": "mod"
+          },
+          {
+            "text": "docs/setup.md says to restart Claude Code after upgrading",
+            "check": "setup-restart"
+          }
+        ]
+      },
+      {
+        "id": "release-branch",
+        "phase": "follow-ups",
+        "goal": "A released job's branch doesn't block the next claim",
+        "files": [
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/release-branch.test.mjs"
+        ],
+        "brief": "Seen in Skiff: an agent claimed decide-frames in its worktree, released it and stopped, leaving gmod/decide-frames checked out there. The next agent's claim worked but couldn't switch to the branch, so gmod commit pushed from worktree-agent-... and opened PR #51 from it. Fix both ends in lib/core.mjs: release, in a worktree on gmod/<job> with nothing uncommitted, switches it off the branch (to main's tip, detached in a linked worktree) and deletes the branch when it has no commits beyond main; with commits or uncommitted changes it leaves both and says so. claim, when gmod/<job> is checked out in another worktree, says which one and how to free it (gmod release there, or git worktree remove) instead of carrying on from the wrong branch.",
+        "done_when": [
+          {
+            "text": "after release in a clean worktree, the job's branch is no longer checked out there, and is deleted when it has no commits; a branch with commits or uncommitted work stays",
+            "check": "release-branch"
+          },
+          {
+            "text": "claiming a job whose branch is checked out in another worktree names that worktree and how to free it",
+            "check": "release-branch"
+          }
+        ]
+      },
+      {
+        "id": "release-1-7-1",
+        "phase": "release-1-7-1",
+        "goal": "Release gmod 1.7.1 with the five follow-up fixes",
+        "brief": "Bump to 1.7.1 as release-1-7-0 did: `npm version 1.7.1 --no-git-tag-version`, plugin.json by hand, test/release.test.mjs at 1.7.1. CHANGELOG.md 1.7.1 entry above 1.7.0, plain English first: the hook refuses git and gmod commands, not text that mentions them (#73); pane decisions say Decided-Via: pane (#74); a stale mod says to restart Claude Code (#77); release frees the job branch and claim names a worktree that holds it (#76); tests never sign commits (#75, contributors only). After landing, tag v1.7.1, publish the GitHub release, then move the pins on this machine: ~/.local/bin/gmod and ~/.claude/settings.json.",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "CHANGELOG.md",
+          "test/release.test.mjs"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and plugin.json all say 1.7.1, and CHANGELOG.md has a 1.7.1 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "ci-gmod-1-7-1",
+        "phase": "release-1-7-1",
+        "goal": "CI runs gmod 1.7.1 instead of 1.7.0",
+        "brief": "Change `uses: soundheart-studios/gmod@v1.7.0` to `@v1.7.1` in .github/workflows/gmod.yml, nothing else. It lands as a CI change made by a job (CI files only), after v1.7.1 is tagged.",
+        "files": [
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [],
+        "after": [
+          "release-1-7-1"
+        ],
+        "done_when": [
+          {
+            "text": "the gmod workflow uses soundheart-studios/gmod@v1.7.1",
+            "check": "ci-pin-1-7-1"
+          }
+        ]
+      },
+      {
+        "id": "landed-proposal",
+        "phase": "landed-proposal",
+        "goal": "A landed proposal is dropped, never pushed back",
+        "brief": "Seen twice in Skiff on 1.7.1 (pane approve): after approving, refs/gmod/proposal came back locally and on origin, pointing at the very draft just approved (same sha), and the pane showed \"no changes\" with \".gmod/plan.json changed since this was drafted\". Reproduced: when a stale local copy of the approved draft is left behind (no tracking copy), the next sync's reconcile takes it for an offline edit and publishes it. Which process leaves the local copy isn't pinned down, so fix it from the data in lib/core.mjs: a proposal whose plan equals the plan on disk while its base is an older plan has landed. syncClaims drops it after reconciling (unpublish: here and on origin, refusing on a race as now), and proposal() treats it as absent, so the pane, signals and approve never show or act on it. A fresh or unchanged draft (base equal to the current plan) is untouched.",
+        "files": [
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/landed-proposal.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "after an approve, a stale local copy of the approved draft is dropped by the next sync, here and on origin, instead of being pushed",
+            "check": "landed-proposal"
+          },
+          {
+            "text": "a landed proposal is not shown by gmod proposal or signals, while a draft against the current plan still is",
+            "check": "landed-proposal"
+          }
+        ]
+      },
+      {
+        "id": "release-1-7-2",
+        "phase": "landed-proposal",
+        "after": [
+          "landed-proposal"
+        ],
+        "goal": "Release gmod 1.7.2 with the landed-proposal fix",
+        "brief": "Bump to 1.7.2 as release-1-7-1 did: npm version 1.7.2 --no-git-tag-version, plugin.json by hand, test/release.test.mjs at 1.7.2, CHANGELOG.md 1.7.2 entry above 1.7.1. After landing: tag v1.7.2, publish the GitHub release, move ~/.local/bin/gmod and ~/.claude/settings.json.",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "CHANGELOG.md",
+          "test/release.test.mjs"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and plugin.json all say 1.7.2, and CHANGELOG.md has a 1.7.2 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "ci-gmod-1-7-2",
+        "phase": "landed-proposal",
+        "after": [
+          "release-1-7-2"
+        ],
+        "goal": "CI runs gmod 1.7.2 instead of 1.7.1",
+        "brief": "Change `uses: soundheart-studios/gmod@v1.7.1` to `@v1.7.2` in .github/workflows/gmod.yml, nothing else, after v1.7.2 is tagged.",
+        "files": [
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [],
+        "done_when": [
+          {
+            "text": "the gmod workflow uses soundheart-studios/gmod@v1.7.2",
+            "check": "ci-pin-1-7-2"
+          }
+        ]
+      },
+      {
+        "id": "requests",
+        "phase": "asks",
+        "goal": "An agent asks the person; the answer comes back",
+        "brief": "New lib/requests.mjs (E5 in Skiff's brief). `gmod ask <text> [--options '<json list>']` raises a request for the job claimed here, stored like a proposal (ADR 0002) at refs/gmod/requests/<id> through lib/shared.mjs: {id, job, question, options, by, at, answer?, answeredBy?, answeredAt?, resolved?}; id from the cause (job + question + at), stable on every clone. Add 'requests/' to SHARED_NAMES in lib/core.mjs so sync fetches, reconciles and prunes them, and every write bumps the stamp. `gmod requests [--json] [--job <id>] [--all]` lists open ones, and with --all the answered and resolved ones too, each with question, answer, who answered and when, so a fresh agent on the job (Skiff restarts its worker with the answer) can read it afterwards; answered requests stay until the job is done. lib/signals.mjs: an open request is a 'decide' signal {cause: {request: id}, rev, question, detail: options} with actions ['answer', 'resolve']. lib/decide.mjs: `gmod decide <id> answer --note <text>` records the person's answer (refused without --note, or with an answer not among the options when there are options), `resolve [--note]` closes it without one; person-only rules as for approve. The asking worktree's `gmod notice` (lib/core.mjs) says the answer once, on the agent's next tool round: \"gmod: the person answered your question … : <answer>\". Answered or resolved requests leave signals; the sweep drops refs of done jobs. lib/capabilities.mjs lists ask and requests.",
+        "files": [
+          "lib/requests.mjs",
+          "lib/core.mjs",
+          "lib/signals.mjs",
+          "lib/decide.mjs",
+          "lib/capabilities.mjs",
+          "bin/gmod.mjs"
+        ],
+        "tests": [
+          "test/requests.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "gmod ask raises a request for the claimed job that every clone sees as a signal with a stable id, a rev, and actions answer and resolve",
+            "check": "requests"
+          },
+          {
+            "text": "gmod decide answer and resolve close it, answer only by a person and only from the options when there are some, and the asking worktree's notice gives the answer once",
+            "check": "requests"
+          },
+          {
+            "text": "after it is answered, gmod requests --json --all on any clone still shows the question, the answer, who answered and when, until the job is done",
+            "check": "requests"
+          }
+        ]
+      },
+      {
+        "id": "mod-ask",
+        "phase": "asks",
+        "after": [
+          "requests"
+        ],
+        "goal": "Agents ask from Claude Code; the pane shows requests",
+        "brief": "hooks/register.tsx: an MCP tool `ask` {question, options?, dir?} that runs gmod ask in the job's worktree and returns the request id, telling the agent the answer arrives on a later tool round and not to guess meanwhile. The pane's Needs you lists open requests (the request signal's paneLine), and the person answers there with /gmod answer <id> <text> or resolves with /gmod resolve <id>, which run gmod decide … --via pane and are refused for an agent like approve. hooks/shell.ts: `gmod decide <id> answer|resolve` is already a decision; add nothing unless the tests show a gap. The agent's next tool round carries the notice (already wired through gmod notice).",
+        "files": [
+          "hooks/register.tsx",
+          "test/mod.test.tsx"
+        ],
+        "tests": [
+          "test/mod.test.tsx"
+        ],
+        "done_when": [
+          {
+            "text": "mcp__gmod__ask raises a request and returns its id; the pane shows open requests; /gmod answer and /gmod resolve decide them as the person, and are refused for an agent",
+            "check": "mod"
+          }
+        ]
+      },
+      {
+        "id": "resolve-stuck",
+        "phase": "asks",
+        "after": [
+          "requests"
+        ],
+        "goal": "The person can set a stuck job's signal aside",
+        "brief": "A red/stuck job's signal (and a moved job's) gets the action 'resolve': the person fixed it by hand or knows. `gmod decide <id> resolve [--note]` records a shared mark at refs/gmod/resolved/<signal-id> holding the signal's rev; signals hides a signal while its rev equals the mark's. The stuck signal's rev comes from what makes it stuck (its latest failing verdict: head, failing criteria, at), so a new red run or a new main shows it again. Marks are dropped by the sweep once the job is done. Add 'resolved/' to SHARED_NAMES. Person-only like every decide.",
+        "files": [
+          "lib/signals.mjs",
+          "lib/decide.mjs",
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/resolve-stuck.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "resolve hides a stuck job's signal on every clone until it is red again on a new run, and only a person can resolve",
+            "check": "resolve-stuck"
+          }
+        ]
+      },
+      {
+        "id": "rebrief",
+        "phase": "asks",
+        "after": [
+          "resolve-stuck"
+        ],
+        "goal": "The person re-briefs a stuck job in one decision",
+        "brief": "Part of E6. On a stuck or moved job's signal, `gmod decide <id> rebrief --note <new brief>` replaces that job's brief in .gmod/plan.json as the person's decision: committed alone like an approve (`plan: rebrief <job>` with Decided-By/Decided-Via; from a job's branch through decideOnMain, opening its plan PR unless --no-pr), no proposal needed. It refuses a done job, an empty note, and a pending proposal that changes the same job; that refusal names the proposal in the way (its headline or summary, who drafted it, and its signal id) and says to approve or reject it first. It releases the job's claim here and on origin, whoever holds it, so the next worker starts fresh from the new brief. Person-only. The gate already lands a plan-only commit.",
+        "files": [
+          "lib/decide.mjs",
+          "lib/core.mjs",
+          "lib/signals.mjs",
+          "bin/gmod.mjs"
+        ],
+        "tests": [
+          "test/rebrief.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "decide rebrief commits only the new brief as the person's decision and frees the job's claim; it is refused for a done job, an empty note, or under an agent",
+            "check": "rebrief"
+          },
+          {
+            "text": "while a pending proposal changes the same job, rebrief is refused with a message naming that proposal and its signal id",
+            "check": "rebrief"
+          }
+        ]
+      },
+      {
+        "id": "setup-json",
+        "phase": "govern",
+        "goal": "One setup call from a person's surface, as JSON",
+        "brief": "lib/setup.mjs and bin/gmod.mjs: `gmod setup --json [--runs-on <label>] [--reviewer …] [--managed] [--yes]` stays non-interactive and lands its setup as today (its PR). Add: a starter .gmod/plan.json when none (empty jobs, main set), --managed writes .gmod/managed.json on in the same setup PR (with Decided-By/Decided-Via trailers), and one JSON result: {ok, steps: [{id, status: done|skipped|failed, detail}], pr: {url}, left: [what the person still does, e.g. add GMOD_REVIEW_KEY as a repository secret]}. Person-only like manage on: refused under an agent (lib/decide.mjs agentReason) when --managed is given, and without --yes when there's no terminal. hooks/shell.ts reads `gmod setup … --managed` as a 'managed' decision so an agent's shell is refused it.",
+        "files": [
+          "lib/setup.mjs",
+          "bin/gmod.mjs",
+          "hooks/shell.ts",
+          "test/shell.test.ts"
+        ],
+        "tests": [
+          "test/setup-json.test.mjs",
+          "test/shell.test.ts"
+        ],
+        "done_when": [
+          {
+            "text": "setup --json prints each step's status, the PR and what is left for the person, writes a starter plan, and with --managed turns managed mode on in the same PR",
+            "check": "setup-json"
+          },
+          {
+            "text": "setup --managed is refused under an agent, from the CLI and from an agent's shell",
+            "check": "setup-json"
+          },
+          {
+            "text": "an agent's shell running gmod setup --managed is refused as a managed decision",
+            "check": "mod"
+          }
+        ],
+        "after": [
+          "rebrief"
+        ]
+      },
+      {
+        "id": "doctor-json",
+        "phase": "govern",
+        "after": [
+          "setup-json"
+        ],
+        "goal": "Doctor reports exactly what is set up, as JSON",
+        "brief": "DESIGN.md §6.4 in Skiff's brief. `gmod doctor --json` keeps its findings and adds `checks`: [{id, status: ok|missing|differs, detail, fix}] for: plan (present on main), managed (on/off), workflow (present, its gmod pin), runner (label, and whether a runner carries it on GitHub), reviewer (kind, model, blocking or advice), protection (main's protection matches protect.json), installed (this gmod's version, and the newest release when known). Each fix is one line. Works on GitHub, GitLab and Gitea where the forge can tell; otherwise status is missing with why. Read-only: no person rule.",
+        "files": [
+          "lib/setup.mjs",
+          "bin/gmod.mjs"
+        ],
+        "tests": [
+          "test/doctor-json.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "doctor --json gives one check each for plan, managed, workflow pin, runner, reviewer, protection and installed version, each ok, missing or differs with a one-line fix",
+            "check": "doctor-json"
+          }
+        ]
+      },
+      {
+        "id": "fixtures-1-8",
+        "phase": "release-1-8",
+        "goal": "Skiff gets fixtures and docs for every 1.8 surface",
+        "brief": "Recorded outputs Skiff copies into crates/gmod-contract: test/fixtures/v1/signals-request.json (signals --json with an open request and a stuck job showing answer/resolve/rebrief), doctor.json and setup.json, made from real runs in a scratch repository (forge calls stubbed as the existing setup tests do) and checked by test/fixtures.test.mjs, which regenerates them and fails when the shape drifts. docs/surfaces.md: requests (shared, ids, actions), resolve, rebrief, setup --json and doctor --json; still protocol v1, additive only. capabilities --json's commands include ask, requests and setup.",
+        "files": [
+          "test/fixtures/**",
+          "docs/surfaces.md",
+          "docs/reference.md",
+          "lib/capabilities.mjs"
+        ],
+        "tests": [
+          "test/fixtures.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "the fixtures match what gmod prints today, and docs/surfaces.md describes requests, resolve, rebrief, setup --json and doctor --json",
+            "check": "fixtures"
+          }
+        ]
+      },
+      {
+        "id": "release-1-8-0",
+        "phase": "release-1-8",
+        "after": [
+          "fixtures-1-8"
+        ],
+        "goal": "Release gmod 1.8.0",
+        "brief": "Bump to 1.8.0 as the 1.7 releases did: npm version 1.8.0 --no-git-tag-version, plugin.json by hand, test/release.test.mjs at 1.8.0, CHANGELOG.md 1.8.0 entry, plain English first. After landing: tag v1.8.0, publish the GitHub release, move ~/.local/bin/gmod and ~/.claude/settings.json, tell the Skiff session.",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "CHANGELOG.md",
+          "test/release.test.mjs"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and plugin.json all say 1.8.0, and CHANGELOG.md has a 1.8.0 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "ci-gmod-1-8-0",
+        "phase": "release-1-8",
+        "after": [
+          "release-1-8-0"
+        ],
+        "goal": "CI runs gmod 1.8.0",
+        "brief": "Change `uses: soundheart-studios/gmod@v1.7.2` to `@v1.8.0` in .github/workflows/gmod.yml, nothing else, after v1.8.0 is tagged.",
+        "files": [
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [],
+        "done_when": [
+          {
+            "text": "the gmod workflow uses soundheart-studios/gmod@v1.8.0",
+            "check": "ci-pin-1-8-0"
+          }
+        ]
+      },
+      {
+        "id": "status-brief",
+        "phase": "lean-status",
+        "goal": "A brief status for agents, used by mcp__gmod__status",
+        "brief": "mcp__gmod__status returns all of `gmod status` (~200 KB, ~22k tokens on this repo): every job carries the full text of each ADR covering it (~48%) and its journal (~33%), and nearly all jobs are done. Add `gmod status --brief` (lib/core.mjs statusBrief, bin/gmod.mjs flag): the claim in full (with its ADRs), evidence, sawRed, gate, next, requests, resolved, proposal and ADR drafts as now; phases as id/title/state/done/total/waiting; done jobs as a list of ids only; each unfinished job without ADR text (ADR ids only) and its journal cut to the last 3 entries; the ADRs those jobs cite listed once at top level by id and title. hooks/register.tsx: the mcp__gmod__status tool runs `status --no-sync --brief`. The full `status` JSON is unchanged: the pane, `gmod state` and Skiff keep reading it.",
+        "files": [
+          "lib/core.mjs",
+          "bin/gmod.mjs",
+          "hooks/register.tsx"
+        ],
+        "tests": [
+          "test/status-brief.test.mjs",
+          "test/mod.test.tsx"
+        ],
+        "done_when": [
+          {
+            "text": "gmod status --brief keeps the claim in full, lists done jobs by id only, gives unfinished jobs ADR ids not text, and lists each cited ADR once; full status is unchanged",
+            "check": "status-brief"
+          },
+          {
+            "text": "mcp__gmod__status runs gmod status --brief",
+            "check": "mod"
+          }
+        ]
+      },
+      {
+        "id": "release-1-8-1",
+        "phase": "lean-status",
+        "after": [
+          "status-brief"
+        ],
+        "goal": "Release gmod 1.8.1",
+        "brief": "Bump to 1.8.1 as 1.8.0 did: npm version 1.8.1 --no-git-tag-version, plugin.json by hand, test/release.test.mjs at 1.8.1, CHANGELOG.md 1.8.1 entry (mcp__gmod__status returns gmod status --brief: the claim and open jobs, done jobs by id, each ADR once; ~7.5 KB instead of ~200 KB on a long plan). After landing: tag v1.8.1, publish the GitHub release, move ~/.local/bin/gmod and ~/.claude/settings.json, tell the open sessions.",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "CHANGELOG.md",
+          "test/release.test.mjs"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and plugin.json all say 1.8.1, and CHANGELOG.md has a 1.8.1 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "ci-gmod-1-8-1",
+        "phase": "lean-status",
+        "after": [
+          "release-1-8-1"
+        ],
+        "goal": "CI runs gmod 1.8.1",
+        "brief": "Change `uses: soundheart-studios/gmod@v1.8.0` to `@v1.8.1` in .github/workflows/gmod.yml, nothing else, after v1.8.1 is tagged.",
+        "files": [
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [],
+        "done_when": [
+          {
+            "text": "the gmod workflow uses soundheart-studios/gmod@v1.8.1",
+            "check": "ci-pin-1-8-1"
+          }
+        ]
+      },
+      {
+        "id": "shell-rules-shared",
+        "phase": "host-neutral",
+        "goal": "Shell rules any host can run, tested in CI",
+        "brief": "hooks/shell.ts holds the rules that read a shell command (writesPlan, writesRecords, movesClaims, decision, decidesPlan, commitDirs, commitsAlone, resolveDir, mergesPr), but only Claude Code's engine can load it, and its tests (test/shell.test.ts) never run in CI. Move the code, unchanged in behaviour, to lib/shell.mjs as plain JavaScript with the same exports, and make hooks/shell.ts a thin typed re-export of it (the way hooks/register.tsx already imports ../lib/signals.mjs). Add test/shell-rules.test.mjs for node --test, covering each export with the cases test/shell.test.ts has, so npm test and CI run them. Don't change any rule's behaviour here.",
+        "files": [
+          "lib/shell.mjs",
+          "hooks/shell.ts"
+        ],
+        "tests": [
+          "test/shell-rules.test.mjs",
+          "test/shell.test.ts"
+        ],
+        "done_when": [
+          {
+            "text": "lib/shell.mjs exports every shell rule and node's own test run proves each one on the cases the mod's tests use",
+            "check": "shell-rules"
+          }
+        ]
+      },
+      {
+        "id": "render-text",
+        "phase": "host-neutral",
+        "goal": "The plan, phases and proposals as plain text",
+        "brief": "Hosts without a pane (Codex) need what the pane shows, as text. Add lib/render.mjs: pure functions from the `gmod status` record to lines of plain text, with a `width` (default 80) and no colour codes. (1) board(status): the progress line (done of total, in progress, waiting); a 'Needs you' block from lib/signals.mjs signalsFrom, each with its signal id; then phases as the pane folds them (hooks/register.tsx phaseGroup/isPhaseOpen): a done or waiting phase is one line with its count or what it waits for, an active, stalled or first-ready phase is open with its outcome and one row per job: state icon, id, the five steps claim/test/commit/push/merge as filled or empty marks, and who holds it or what it waits for. A plan without phases lists jobs flat. (2) proposalCard(status): headline, then new and changed phases each with their jobs beneath (+ new with goal, criteria and files; ~ changed with field before → after; − dropped with why), warnings, assumptions, and last the exact commands to decide: `gmod decide <signal-id> approve --rev <rev>`, `ask-changes --note`, `reject`. (3) adrCard(draft): title, context, decision, must/should rules, scope, and its decide commands. bin/gmod.mjs: new `gmod board [--width n]` prints board plus any proposal and ADR cards; `--json` prints { lines }. Leave `gmod plan`, `gmod proposal` and `gmod status` output as they are (protocol v1 is additive).",
+        "files": [
+          "lib/render.mjs",
+          "bin/gmod.mjs"
+        ],
+        "tests": [
+          "test/render.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "board shows progress, what needs a person with signal ids, and phases folded or open with a row of step marks per job, within the given width",
+            "check": "render"
+          },
+          {
+            "text": "the proposal card lists new, changed and dropped phases and jobs with criteria, warnings and assumptions, and ends with the gmod decide commands for its signal id and rev",
+            "check": "render"
+          },
+          {
+            "text": "gmod board prints the board and any waiting proposal or decision card",
+            "check": "render"
+          }
+        ]
+      },
+      {
+        "id": "mcp-server",
+        "phase": "host-neutral",
+        "after": [
+          "render-text"
+        ],
+        "goal": "gmod's agent tools over MCP, for any host",
+        "brief": "In Claude Code the agent's tools are registered by the mod (hooks/register.tsx, $.tool.register). Other hosts need them as an MCP server. Add `gmod mcp`: a stdio MCP server (JSON-RPC 2.0, newline-delimited; initialize, tools/list, tools/call, ping) in lib/mcp.mjs with no new dependency. It serves the same tools under the same names and input schemas as the mod: next, claim, check, commit, pr_status, release, status, note, ask, propose_job, edit_job, drop_job, propose_phase, edit_phase, drop_phase, describe_proposal, adr_propose (a host shows them as mcp__gmod__<name>). Each call runs the same gmod command the mod runs for it (status as `status --no-sync --brief`), in the `dir` argument when given, else the server's cwd; a refused command is a tool result with isError true and gmod's words. Two additions for hosts with no pane: a `board` tool returning lib/render.mjs board text, and describe_proposal, propose_job and adr_propose results end with the rendered card so the agent can show the person. Keep the tool names and schemas in one exported list in lib/mcp.mjs; the test reads hooks/register.tsx and fails if a tool the mod registers is missing from that list or named differently.",
+        "files": [
+          "lib/mcp.mjs",
+          "bin/gmod.mjs"
+        ],
+        "tests": [
+          "test/mcp.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "gmod mcp answers initialize and tools/list with every tool the mod registers, under the same names",
+            "check": "mcp"
+          },
+          {
+            "text": "tools/call claim, check and status run the same gmod commands in the given dir, and a refusal comes back as an error result with gmod's reason",
+            "check": "mcp"
+          },
+          {
+            "text": "describe_proposal's result ends with the proposal card as text",
+            "check": "mcp"
+          }
+        ]
+      },
+      {
+        "id": "codex-guards",
+        "phase": "codex",
+        "goal": "Codex is refused what Claude Code is refused",
+        "brief": "Codex runs command hooks: JSON on stdin (hook_event_name, cwd, tool_name, tool_input), and a PreToolUse hook denies by printing {\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"…\"}} (docs: learn.chatgpt.com/docs/hooks; shell calls match as Bash, patches as apply_patch). Add `gmod hook codex` (lib/hook.mjs, wired in bin/gmod.mjs) that reads one event from stdin and answers it. PreToolUse, Bash: the same order of refusals and the same words as the mod's Bash hook (hooks/register.tsx), from lib/shell.mjs: movesClaims, mergesPr, decision (plan, managed), writesRecords, writesPlan, commitsAlone, then gateCommit for each directory commitDirs names, resolved from the event's cwd. PreToolUse, apply_patch: read the paths the patch touches ('*** Add File:', '*** Update File:', '*** Delete File:', '*** Move to:') and refuse with guardFile's reason if any is outside the claimed job; the plan file is always refused here (Codex has no allow-plan). Anything else: exit 0 with no output. If the hook itself throws on a PreToolUse event, exit 2 with a one-line reason so the call is blocked, not waved through. Record real PreToolUse payloads from codex-cli 0.167 (one shell call, one apply_patch) under test/fixtures/codex/ and test against them, as test/fixtures/v1 does for Skiff.",
+        "files": [
+          "lib/hook.mjs",
+          "bin/gmod.mjs"
+        ],
+        "tests": [
+          "test/codex-guards.test.mjs",
+          "test/fixtures/codex/**"
+        ],
+        "done_when": [
+          {
+            "text": "a patch that touches a file outside the claimed job, or the plan, is denied with gmod's reason; one inside the job passes",
+            "check": "codex-guards"
+          },
+          {
+            "text": "a shell command that approves the plan, merges a pull request, moves a claim or commits before red then green is denied in the mod's words",
+            "check": "codex-guards"
+          },
+          {
+            "text": "a hook that fails on a tool call blocks it",
+            "check": "codex-guards"
+          }
+        ]
+      },
+      {
+        "id": "codex-context",
+        "phase": "codex",
+        "after": [
+          "codex-guards"
+        ],
+        "goal": "Codex agents are told the routine and the news",
+        "brief": "The mod tells Claude's agent the routine and its claim in the prompt (ROUTINE and FOR_SUBAGENTS in hooks/register.tsx, prompt.compose) and passes on notices after a step (withNotice: main moved under the job, a person's answer). Codex has no prompt hook, but SessionStart, SubagentStart and PostToolUse hooks add context (plain stdout or hookSpecificOutput.additionalContext). Extend `gmod hook codex` (lib/hook.mjs): SessionStart in a governed repository prints the routine, the claim held in cwd (job, goal, files, done-when, the ADR rules that bind it) or the next ready job, and one line when a proposal or decision waits for the person, with the words that it is decided with `gmod decide` in the person's own terminal, never by the agent. SubagentStart prints the subagent routine. PostToolUse prints what `gmod notice <cwd>` says, when it says anything. An ungoverned repository gets no output at all. Move the two routine texts to lib/routine.mjs so the mod and the hook share one copy (hooks/register.tsx imports them); the Codex wording names no pane and no slash command.",
+        "files": [
+          "lib/hook.mjs",
+          "lib/routine.mjs",
+          "hooks/register.tsx"
+        ],
+        "tests": [
+          "test/codex-context.test.mjs",
+          "test/mod.test.tsx",
+          "test/codex-guards.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "SessionStart in a governed repository gives the routine and the claimed job's files, criteria and binding ADR rules; an ungoverned one gives nothing",
+            "check": "codex-context"
+          },
+          {
+            "text": "PostToolUse passes on a moved-main notice or a person's answer once",
+            "check": "codex-context"
+          },
+          {
+            "text": "the mod and the Codex hook take the routine from the same module",
+            "check": "codex-context"
+          }
+        ]
+      },
+      {
+        "id": "codex-plugin",
+        "phase": "codex",
+        "goal": "gmod installs in Codex as a plugin",
+        "brief": "Package gmod for Codex (docs: learn.chatgpt.com, plugins/build). Codex's default hooks file is hooks/hooks.json, which is already Claude Code's here, so the Codex plugin gets its own root: codex/. Add codex/plugin.json (name gmod, version, description, interface block), codex/mcp.json (mcpServers.gmod runs `gmod mcp`), codex/hooks/hooks.json (PreToolUse matching Bash and apply_patch, SessionStart, SubagentStart, PostToolUse, each a command hook running `gmod hook codex`), and codex/skills/{plan,work,adr,ci}/SKILL.md: the four skills in Codex's words. They name the same mcp__gmod__ tools; where Claude's skills say the pane or /gmod approve, these say to show the person the card the tool returned (or mcp__gmod__board) and that the person decides with `gmod decide <id> <action>` or `gmod watch` in a terminal of their own. Add .agents/plugins/marketplace.json listing the plugin with source ./codex. The plugin calls `gmod` from PATH (npm link, or the installed release); say so in the plugin description. The test checks every manifest parses, the hooks and MCP server run the gmod commands above, every tool a skill names exists in lib/mcp.mjs's list, and no Codex skill mentions the pane, /gmod or allow-plan.",
+        "files": [
+          "codex/**",
+          ".agents/plugins/marketplace.json"
+        ],
+        "tests": [
+          "test/codex-plugin.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "the Codex plugin's manifest, MCP config and hooks parse and run gmod mcp and gmod hook codex",
+            "check": "codex-plugin"
+          },
+          {
+            "text": "the four Codex skills name only tools the MCP server serves and never the pane or a slash command",
+            "check": "codex-plugin"
+          }
+        ]
+      },
+      {
+        "id": "watch",
+        "phase": "codex-person",
+        "goal": "A live plan view with decisions, in any terminal",
+        "brief": "Codex gives gmod no pane, so the person needs one of their own: `gmod watch`, run in a second terminal or a tmux split beside any agent. lib/watch.mjs: on a TTY it draws lib/render.mjs board, and under it the open proposal or decision card, redrawing when `gmod stamp` changes (looked at every second) and syncing with origin every 30 seconds. Keys: up/down move over jobs and signals, enter folds or opens a phase or a job (goal, criteria, files, last journal lines), and on a signal the keys it offers: a approve, c ask for changes (then a typed note), r reject, on an ADR draft a accept and r reject, on a request a typed answer; q quits. A decision goes through lib/decide.mjs decide with via 'watch' and the rev that is on screen, so a proposal that changed since it was drawn is refused and redrawn; decide's refusal under an agent's environment stays as it is, so an agent that starts gmod watch can decide nothing. Without a TTY, `gmod watch` prints the board once and exits. Keep the logic testable without a terminal: a pure step(state, key) that returns the next state and at most one action, and view(state, status, width) that returns lines; the TTY loop only reads keys and writes lines.",
+        "files": [
+          "lib/watch.mjs",
+          "bin/gmod.mjs"
+        ],
+        "tests": [
+          "test/watch.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "the view shows the board and the waiting proposal card, and moving and opening a phase or job changes what is shown",
+            "check": "watch"
+          },
+          {
+            "text": "approve from the view decides through gmod decide with via watch and the rev on screen, and is refused when the proposal changed or an agent's environment is set",
+            "check": "watch"
+          },
+          {
+            "text": "without a terminal gmod watch prints the board once",
+            "check": "watch"
+          }
+        ]
+      },
+      {
+        "id": "codex-docs",
+        "phase": "codex-person",
+        "goal": "Docs and capabilities say how gmod works in Codex",
+        "brief": "Add docs/codex.md: installing the plugin in Codex (the marketplace, `gmod` on PATH, reviewing and trusting the hooks with /hooks), what is the same as in Claude Code (the tools, the refusals, red then green, mcp__gmod__commit, CI), and what differs: no pane, so the plan and proposals are text (gmod board, the card a tool returns) and the person decides in `gmod watch` or with `gmod decide`; no allow-plan; a PreToolUse hook is a guardrail, and CI's gate stays the hard line. Link it from README.md (Install, and 'Works with what you have') and docs/agents.md, and add the Codex limits to docs/limits.md (hooks must be trusted once and again after each gmod upgrade; an untrusted hook is skipped, so nothing is refused locally until it is). lib/capabilities.mjs: add ENFORCES entries of kind 'mod' for the Codex hooks (edits outside the job, the shell rules, the commit gate) naming lib/hook.mjs, and add 'board' to COMMANDS; update test/fixtures/v1 only if a recorded shape gains a field.",
+        "files": [
+          "docs/codex.md",
+          "README.md",
+          "docs/agents.md",
+          "docs/limits.md",
+          "lib/capabilities.mjs"
+        ],
+        "tests": [
+          "test/codex-docs.test.mjs",
+          "test/capabilities.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "docs/codex.md covers install, hook trust, the text plan view and deciding with gmod watch or gmod decide, and README and docs/limits.md point to it",
+            "check": "codex-docs"
+          },
+          {
+            "text": "gmod capabilities lists what the Codex hooks enforce and the board command",
+            "check": "codex-docs"
+          }
+        ]
+      },
+      {
+        "id": "release-1-9",
+        "phase": "codex-person",
+        "after": [
+          "watch",
+          "codex-docs"
+        ],
+        "goal": "Release gmod 1.9.0 with Codex support",
+        "brief": "Bump to 1.9.0 as 1.8.1 did: npm version 1.9.0 --no-git-tag-version, .claude-plugin/plugin.json and codex/plugin.json by hand, test/release.test.mjs at 1.9.0 (and that codex/plugin.json carries the same version), CHANGELOG.md 1.9.0 entry: gmod in OpenAI Codex (plugin, MCP tools, hooks), gmod board and gmod watch, shell rules tested in CI. After landing: tag v1.9.0, publish the GitHub release, move the installed gmod, tell the open sessions.",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "codex/plugin.json",
+          "codex/.codex-plugin/plugin.json",
+          "CHANGELOG.md"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and both plugin manifests say 1.9.0, and CHANGELOG.md has a 1.9.0 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "foreign-subjects",
+        "phase": "gate-truth",
+        "goal": "One job's pull request can't finish another job",
+        "brief": "A job is done once any commit on main has a subject starting '<id>:' (lib/core.mjs doneJobs), and pull requests land as merge commits, so every commit on a job's branch reaches main. The gate (verify, jobFindings) never looks at those subjects: a commit titled 'b: …' inside job a's pull request marks b done and unblocks whatever waits for it, with none of b's proof. In jobFindings, read the subjects of the non-merge commits in mb..head and fail when one starts with the id of a different job in the base's plan ('names job b, but this pull request is job a's'), or with a prefix gmod writes itself: 'plan:' or 'managed:'. Apply the same to plan, ADR, managed and CI changes: none of their commits may start with a job's id, except a CI change made as that job (isCiJob). In validatePlan, refuse the job ids 'plan' and 'managed' for new plans; a plan already on main that has one keeps loading (report it as a warning in warnings(), not a validation failure). doneJobs itself stays as it is: existing history must keep reading as done.",
+        "files": [
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/foreign-subjects.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "the gate refuses a job's pull request carrying a commit whose subject names another job, or starts with plan: or managed:",
+            "check": "foreign-subjects"
+          },
+          {
+            "text": "a plan or decision change whose commit subject starts with a job's id is refused",
+            "check": "foreign-subjects"
+          },
+          {
+            "text": "a new job may not be called plan or managed",
+            "check": "foreign-subjects"
+          }
+        ]
+      },
+      {
+        "id": "prove-each-check",
+        "phase": "gate-truth",
+        "after": [
+          "foreign-subjects"
+        ],
+        "goal": "Every check must fail without the change",
+        "brief": "lib/core.mjs prove() puts the job's code back and passes when at least one criterion fails (`without.some(r => !r.pass)`): a job with five criteria is proven even if four of its checks pass whatever the code does. Require every distinct check command among the job's done_when to fail with the code put back; name each one that still passes in the gate's finding ('\"<criterion>\" passes without the change: its check proves nothing'). Some criteria are honest guards that hold before and after ('the full status is unchanged'): a done_when entry may say \"keeps\": true, which must pass both with and without the change and is left out of the must-fail rule; a job needs at least one criterion that isn't a keeps. validatePlan accepts the field and refuses a job whose criteria are all keeps. The local commit gate (gateCommit) is unchanged. warnings() tells the planner when two criteria of one job share a check, since they can only fail together. Jobs already done are not re-judged.",
+        "files": [
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/prove-each-check.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "the proof fails, naming the criterion, when one of a job's checks still passes with the code put back",
+            "check": "prove-each-check"
+          },
+          {
+            "text": "a criterion marked keeps must pass both ways, and a job of only keeps criteria is not a valid plan",
+            "check": "prove-each-check"
+          }
+        ]
+      },
+      {
+        "id": "regress-checks",
+        "phase": "gate-truth",
+        "after": [
+          "prove-each-check"
+        ],
+        "goal": "The gate re-runs finished jobs' checks a change touches",
+        "brief": "A job's pull request runs only its own checks (lib/core.mjs jobFindings, prove), so it can break what an earlier job proved and still land; only GitLab looks afterwards. In jobFindings, after the proof, run at the pull request's head the checks of jobs already done on the base whose files, tests or the plan's contracts overlap the files this pull request changed (the same globs allowed() and matches() use), each distinct command once and never one the job's own proof just ran. A failing one fails the gate: '\"<criterion>\" of <job>, proven earlier, fails with this change'. The plan may set \"regress\": \"overlap\" (the default), \"all\" (every done job's checks) or \"off\"; validatePlan accepts only those. Run them in the proof's scratch checkout before its code is put back, so no second checkout is made, and report how many ran in a passing finding.",
+        "files": [
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/regress-checks.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a pull request that breaks a finished job's check on files it changed is refused, naming that job and criterion",
+            "check": "regress-checks"
+          },
+          {
+            "text": "each distinct command runs once, regress all runs every finished job's checks, and regress off runs none",
+            "check": "regress-checks"
+          }
+        ]
+      },
+      {
+        "id": "review-verdict",
+        "phase": "gate-truth",
+        "goal": "The review's verdict is computed, not taken on trust",
+        "brief": "ci/review.mjs exits on the model's own `overall` and checks only the answer's shape: a model that fails a criterion but writes overall 'pass' passes, and one that answers no criteria at all passes too. (1) Compute the overall in code: fail if any criterion, tests_are_real, stays_within_goal or ADR verdict is fail; else concern if any is concern; else pass. Print the computed one; when it differs from the model's, say so in the report. Do the same for a governance review from weakens. (2) Coverage: the answer must hold one criteria entry per done_when of the job and one adrs entry per governing ADR id; a missing one counts as unanswered (the existing fail-closed path), naming what is missing. (3) Shortening: a file is treated as generated only when its path says so (zz_generated) or the 'Code generated … DO NOT EDIT.' / controller-gen header is already in the file at the merge base; a new or newly-marked file is shown in full, up to FILE_LIMIT. When any non-data file was cut at FILE_LIMIT, the computed overall is at least concern and the report says the reviewer did not see all of it.",
+        "files": [
+          "ci/review.mjs"
+        ],
+        "tests": [
+          "test/review-verdict.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a review whose items include a fail blocks even when the model's overall says pass",
+            "check": "review-verdict"
+          },
+          {
+            "text": "an answer missing a criterion or a governing ADR is treated as no answer and stops a blocking review",
+            "check": "review-verdict"
+          },
+          {
+            "text": "a new file carrying a generated-code header is shown to the reviewer in full, and a file cut for size makes the overall at least concern",
+            "check": "review-verdict"
+          }
+        ]
+      },
+      {
+        "id": "checks-clean-env",
+        "phase": "trust-split",
+        "goal": "Checks run without CI's secrets in their environment",
+        "brief": "lib/core.mjs runChecks and teardown start `sh -c <check>` with the whole environment of the gmod process. In CI that holds every secret the action was given (action.yml: GMOD_GITHUB_TOKEN, GMOD_FORGE_TOKEN, GMOD_REVIEW_KEY, ANTHROPIC_API_KEY, GMOD_AGENT_KEY, GMOD_APP_KEY; GMOD_TOKEN on the gate step), so a pull request's own test code can read them. Build the environment for checks and teardown from a list instead: PATH, HOME, USER, SHELL, LANG, LC_*, TZ, TMPDIR, TERM, CI, NODE_OPTIONS, and whatever the plan names in a new optional \"check_env\": [\"NAME\", …] (validatePlan: a list of variable names; a name matching /TOKEN|KEY|SECRET|PASSWORD/i or starting GMOD_ is refused, with the reason). Everything else is left out, in CI and at the desk alike, so a check behaves the same in both. git's own GIT_CONFIG_* variables pass through (the tests' setup relies on them). Say in the gate's report, as an info line, which extra variables the plan passed.",
+        "files": [
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/checks-clean-env.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a check sees none of GMOD_TOKEN, GMOD_GITHUB_TOKEN, GMOD_FORGE_TOKEN, GMOD_APP_KEY, GMOD_AGENT_KEY, GMOD_REVIEW_KEY or ANTHROPIC_API_KEY, in check, prove and the moved-main run",
+            "check": "checks-clean-env"
+          },
+          {
+            "text": "a variable named in the plan's check_env reaches the check, and a secret-like name there is not a valid plan",
+            "check": "checks-clean-env"
+          }
+        ]
+      },
+      {
+        "id": "agent-own-credentials",
+        "phase": "trust-split",
+        "goal": "Agents in CI hold only a worker's credentials",
+        "brief": "lib/agent.mjs runAgent starts Claude Code with bypassPermissions and `{ ...process.env, ...env }`: the agent holds the token that reports gmod / gate and gmod / review and merges, the reviewer's key, the forge token and the App's private key, and ci/action.mjs has written the App's token into .git/config (http extraheader) where the agent can read it. (1) runAgent builds the agent's environment from a list: PATH, HOME, USER, LANG, LC_*, TMPDIR, TERM, CI, the forge's own GITHUB_*/GITEA_*/CI_* run variables, the agent's Anthropic key, IS_SANDBOX, GMOD_AGENT=1 and one worker token (GH_TOKEN, GITEA_TOKEN or GITLAB_TOKEN); nothing else. (2) A new action input `agent-token` (action.yml, passed as GMOD_AGENT_TOKEN): the worker token, for a credential that can push gmod/* branches and open pull requests but has no statuses or administration permission. ci/action.mjs work() and fix() use it for the agent and for the git remote during the agent's run (set the extraheader to the worker token before the agent starts, put the verifier's back after); with no agent-token they fall back to today's token and print one line saying agents hold the verifier's token. (3) ci/gitlab.mjs passes the agent only GMOD_AGENT_TOKEN when the variable is set, the same fallback otherwise. (4) lib/setup.mjs: `gmod setup --agents` leaves 'add GMOD_AGENT_TOKEN' in `left` and doctor reports `missing` for a new check `agent-token` when agents are on without it; the workflow it writes passes agent-token: ${{ secrets.GMOD_AGENT_TOKEN }}.",
+        "files": [
+          "lib/agent.mjs",
+          "ci/action.mjs",
+          "ci/gitlab.mjs",
+          "action.yml",
+          "lib/setup.mjs"
+        ],
+        "tests": [
+          "test/agent-credentials.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "the agent's environment carries its own key and the worker token and none of the verifier's token, the forge token, the reviewer's key or the App's key",
+            "check": "agent-credentials"
+          },
+          {
+            "text": "during an agent's run the repository's git config holds the worker token, not the verifier's",
+            "check": "agent-credentials"
+          },
+          {
+            "text": "setup with agents writes agent-token into the workflow, and doctor says when agents run without one",
+            "check": "agent-credentials"
+          }
+        ]
+      },
+      {
+        "id": "checks-from-app",
+        "phase": "trust-split",
+        "after": [
+          "agent-own-credentials"
+        ],
+        "goal": "Only gmod's App can report the required checks",
+        "brief": "gmod / gate and gmod / review are commit statuses, and main's ruleset (lib/ci.mjs githubRuleset) requires them by name only, so any token with statuses: write can report them green. GitHub lets a required check name its source: required_status_checks entries take integration_id. When the repository runs gmod as its App (`gmod setup --app`, app-id in the workflow), githubRuleset adds the App's id to both required checks, and githubProtection (the gate's look at main's live rules) reports the rules as weaker than .gmod/protect.json when an App is configured and a required check isn't pinned to it. .gmod/protect.json gains an optional \"app\": <id> so the declaration says who reports; protectSpec reads it, and `gmod ci protect` and setup write it. lib/setup.mjs doctor adds a check `check-source`: ok when pinned, missing with the fix `gmod app create` when the repository has no App (the checks can then be reported by anything holding a token with statuses: write). Gitea and GitLab have no such setting: doctor says so in one line and stays ok.",
+        "files": [
+          "lib/ci.mjs",
+          "lib/setup.mjs",
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/checks-from-app.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "with an App configured the ruleset requires gate and review from that App's id, and the gate refuses when main's live rules don't pin them",
+            "check": "checks-from-app"
+          },
+          {
+            "text": "doctor reports check-source ok when pinned and missing, with the fix, when there is no App",
+            "check": "checks-from-app"
+          }
+        ]
+      },
+      {
+        "id": "owners-file",
+        "phase": "person-proof",
+        "goal": "The repository lists the keys that may decide",
+        "brief": "Who may decide is today a git email and a Decided-By trailer, both of which anyone can write. Give the repository a list of real keys: .gmod/owners, in git's allowed-signers format (one line per owner: an email, then an SSH public key), read from the base branch. New lib/owners.mjs: ownersAt(root, ref) parses it (null when absent; a malformed line is an error naming the line), and signedByOwner(root, commit, ref) answers { ok, by, reason } using `git verify-commit` with gpg.ssh.allowedSignersFile pointed at a temporary copy of the base's list, so nothing in the checked-out tree or the person's git config decides. bin/gmod.mjs: `gmod owners` lists them; `gmod owners add <email> <public-key-file>` and `gmod owners remove <email>` write the file and commit it alone as 'owners: add|remove <email>' with the decision trailers, refused under an agent as gmod decide is (lib/decide.mjs agentReason). In lib/core.mjs add .gmod/owners to the files that travel alone as a governance change (CI_FILES) and to what guardPath never lets an agent write. This job only adds the list and its reader; the gate starts requiring signatures in signed-decisions.",
+        "files": [
+          "lib/owners.mjs",
+          "bin/gmod.mjs",
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/owners.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a commit signed with a listed SSH key verifies as that owner against the base's list, and an unsigned one or one signed with an unlisted key does not",
+            "check": "owners"
+          },
+          {
+            "text": "gmod owners add commits the list alone and is refused under an agent's environment; an agent's edit of .gmod/owners is refused",
+            "check": "owners"
+          }
+        ]
+      },
+      {
+        "id": "signed-decisions",
+        "phase": "person-proof",
+        "after": [
+          "owners-file"
+        ],
+        "goal": "The gate lands only decisions an owner signed",
+        "brief": "The gate lets a plan, ADR, managed-switch or CI change through when it travels alone and is valid (lib/core.mjs verify), and any gmod/ branch then lands by itself: nothing proves a person approved it. When the base has .gmod/owners (lib/owners.mjs), verify requires every non-merge commit of such a change (modes plan, adr, managed, ci, and a change to .gmod/owners itself) to be signed by a key on the base's list: '<sha> isn't signed by an owner (.gmod/owners): a plan change is a person's decision'. A CI change made as a planned job (isCiJob) is exempt: the plan that planned it was signed. With no .gmod/owners on the base nothing changes except one info line in the gate's report: 'decisions aren't signed here: gmod owners add'. The first commit that adds .gmod/owners is accepted unsigned (there is no list yet to check against) and reported as such. Make the decision commands sign: commitPlan and rebrief (lib/core.mjs), acceptAdr (lib/adr.mjs) and commitSwitch (lib/managed.mjs) pass -S when the repository has an owners file, and when git can't sign they stop with how to set it up (git config gpg.format ssh, user.signingkey), never falling back to an unsigned commit. docs/limits.md: replace the 'against habit, not against intent' paragraph with what signing now holds, and say a hardware-backed key that needs a touch is what stops a program running as you.",
+        "files": [
+          "lib/core.mjs",
+          "lib/adr.mjs",
+          "lib/managed.mjs",
+          "docs/limits.md"
+        ],
+        "tests": [
+          "test/signed-decisions.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "with an owners list on the base, an unsigned plan, ADR, managed or CI change is refused by the gate and one signed by a listed key passes",
+            "check": "signed-decisions"
+          },
+          {
+            "text": "without an owners list the gate behaves as before and says decisions aren't signed",
+            "check": "signed-decisions"
+          },
+          {
+            "text": "approve, rebrief, adr accept and manage on sign their commit when an owners list exists, and stop rather than commit unsigned",
+            "check": "signed-decisions"
+          }
+        ]
+      },
+      {
+        "id": "land-person",
+        "phase": "person-proof",
+        "after": [
+          "signed-decisions"
+        ],
+        "goal": "A job can be marked to wait for a person",
+        "brief": "Every job on a gmod/ branch lands by itself once the gate and review pass. Some work should be read by a person first (auth, money, migrations). A job may say \"land\": \"person\" (validatePlan: only 'auto', the default, or 'person'). For such a job the checks run and report as always, but gmod doesn't merge it: ci/action.mjs checkAndLand stops after the review with 'passed; <job> waits for a person to merge it' and comments that once on the pull request; landOnGitea doesn't set merge-when-checks-succeed; ci/gitlab.mjs's land step skips it. The job is read from the base's plan, as the gate reads it, so a pull request can't change its own landing. after-merge's stuck report (ci/after-merge.mjs) doesn't call such a pull request stuck for having passed without merging; it says 'waits for a person' once after GMOD_STUCK_HOURS instead. The field shows in `gmod plan` and the proposal card's job lines (lib/core.mjs jobCard) so the person sees it when approving.",
+        "files": [
+          "lib/core.mjs",
+          "ci/action.mjs",
+          "ci/gitlab.mjs",
+          "ci/after-merge.mjs"
+        ],
+        "tests": [
+          "test/land-person.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a job marked land: person is gated and reviewed but not merged by gmod on GitHub, Gitea or GitLab, and its pull request says it waits for a person",
+            "check": "land-person"
+          },
+          {
+            "text": "the mark is read from the base's plan, and any other value is not a valid plan",
+            "check": "land-person"
+          }
+        ]
+      },
+      {
+        "id": "codex-tool-approval",
+        "phase": "codex",
+        "goal": "Codex runs gmod's tools without asking each time",
+        "brief": "Found in a live run (codex-cli 0.167, codex exec): every mcp__gmod__ call was refused with 'MCP tool call requires approval, but approval policy is never', so a headless Codex agent can't work a job at all; interactively the person would be asked on every call. Verified fix: \"default_tools_approval_mode\": \"approve\" on the gmod server in codex/mcp.json (then next, claim, status, check and commit ran). Approving gmod's tools by default is safe because each enforces its own rules (claim, red then green, files) and none of them decides for the person. Also from the same run: an agent that was refused an unrelated MCP tool (another server, not gmod) stopped the whole job, following the Codex work skill's 'if anything is denied … stop'. In codex/skills/work/SKILL.md make that rule about what the job needs: a refusal by gmod, its hooks or the sandbox of something the job needs stops the job; a refused tool the job doesn't need is skipped and mentioned. Keep the Claude skill (skills/work) as it is. test/codex-plugin.test.mjs: the gmod server in codex/mcp.json approves its tools by default; the work skill keeps the rule that a refusal by gmod stops the job.",
+        "files": [
+          "codex/mcp.json",
+          "codex/skills/work/SKILL.md"
+        ],
+        "tests": [
+          "test/codex-plugin.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "codex/mcp.json approves the gmod server's tools by default",
+            "check": "codex-plugin"
+          },
+          {
+            "text": "the Codex work skill stops a job on a refusal by gmod, its hooks or the sandbox, and only skips a refused tool the job doesn't need",
+            "check": "codex-plugin"
+          }
+        ]
+      },
+      {
+        "id": "commit-without-forge",
+        "phase": "codex",
+        "goal": "A commit with no forge reports the branch ready",
+        "brief": "Found in the live Codex run: with origin a plain git path (no GitHub, GitLab or Gitea), `gmod commit` committed and pushed gmod/<job> and then failed with \"can't read the forge from origin <path>\" when opening the pull request, so the agent reported the job as failed. The work skills promise 'Without a forge (a local origin), mcp__gmod__commit still commits and pushes; say the branch is ready'. In bin/gmod.mjs's commit (and lib/ci.mjs detectForge's callers there), when the forge can't be told from origin, finish successfully after the push with: '<job>: committed and pushed gmod/<job>; origin is no forge gmod knows, so no pull request was opened: the branch is ready'. Any other pull-request error still fails as now. `gmod pr` run on its own keeps its current error.",
+        "files": [
+          "bin/gmod.mjs",
+          "lib/ci.mjs"
+        ],
+        "tests": [
+          "test/commit-without-forge.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "gmod commit in a repository whose origin is a local path commits, pushes and exits 0 saying the branch is ready and no pull request was opened",
+            "check": "commit-without-forge"
+          }
+        ]
+      },
+      {
+        "id": "shell-writes-noticed",
+        "phase": "codex",
+        "after": [
+          "codex-tool-approval",
+          "codex-context"
+        ],
+        "goal": "Files changed outside the job by shell are caught",
+        "brief": "Found in the live Codex run: asked to add a line to README.md (outside the job), the agent ran `printf 'hello\\n' >> README.md` and it went through. gmod's shell rules guard the plan, gmod's records, claims, commits and merges, not ordinary file writes, and Codex edits through the shell far more often than Claude does. Reading every possible write from a command's text can't be done; what changed can be seen afterwards. Add lib/core.mjs strayFiles(root): with a job claimed in this worktree, the changed and untracked paths (as jobPaths reads them) that are outside the job's files, tests and journal, and not in .gitignore. After a shell command: in Codex (lib/hook.mjs, PostToolUse on Bash) return as additionalContext 'gmod: this command changed files outside <job>: <paths>. Put them back (git checkout -- <path>, or remove a new file) before going on; they can't be committed with this job'; in Claude Code (hooks/register.tsx Bash hook, after the command ran) add the same line to the result's context. Only when the set of stray files changed since the last time it was said (kept in the worktree's gmod folder), so it isn't repeated on every step. With no claim, nothing is said (the commit gate already refuses).",
+        "files": [
+          "lib/core.mjs",
+          "lib/hook.mjs",
+          "hooks/register.tsx"
+        ],
+        "tests": [
+          "test/shell-writes-noticed.test.mjs",
+          "test/mod.test.tsx"
+        ],
+        "done_when": [
+          {
+            "text": "after a shell command writes a file outside the claimed job, Codex's PostToolUse answer names the file and how to put it back, once",
+            "check": "shell-writes-noticed"
+          },
+          {
+            "text": "strayFiles lists changed and new files outside the job's files, tests and journal, and nothing without a claim",
+            "check": "shell-writes-noticed"
+          }
+        ]
+      },
+      {
+        "id": "bootstrap-and-scope",
+        "phase": "codex",
+        "goal": "Guards don't block starting a repo or other repos",
+        "brief": "Two misfires found while setting up the live Codex test. (1) A new repository can't get its first commit from an agent's session: `gmod init` writes .gmod/plan.json, and the commit gate then refuses every commit ('claim a job first'), yet nothing can be claimed until a plan is committed. The CI gate already treats a base with no plan as ungoverned; make the local gate agree: in lib/core.mjs gateCommit, when HEAD has no commit yet (an unborn branch), allow it with the reason 'the first commit: nothing is governed yet; CI judges what comes after'. (2) The shell rule that refuses writing .gmod/plan.json matches the text anywhere, so it refused writes to a plan in an unrelated scratch repository. Make it about this repository: lib/shell.mjs gains planTargets(cmd, cwd) (the plan paths a command writes, resolved like commitDirs/resolveDir), and the Claude Bash hook (hooks/register.tsx) and Codex's (lib/hook.mjs) refuse only when one resolves to the plan of a repository that is governed (its .gmod/plan.json is committed on HEAD) and isn't allowed by /gmod allow-plan; writesPlan stays exported for compatibility. A plan written for a brand-new repository (no commit yet) is not refused.",
+        "files": [
+          "lib/core.mjs",
+          "lib/shell.mjs",
+          "lib/hook.mjs",
+          "hooks/register.tsx"
+        ],
+        "tests": [
+          "test/bootstrap-and-scope.test.mjs",
+          "test/mod.test.tsx"
+        ],
+        "done_when": [
+          {
+            "text": "the commit gate allows the first commit of a repository with no commits yet, and still refuses an unclaimed commit after that",
+            "check": "bootstrap-and-scope"
+          },
+          {
+            "text": "writing .gmod/plan.json is refused in a governed repository and allowed in one with no committed plan, judged by where the path resolves",
+            "check": "bootstrap-and-scope"
+          }
+        ],
+        "after": [
+          "shell-writes-noticed"
+        ]
+      },
+      {
+        "id": "sync-cost",
+        "phase": "lean-sync",
+        "goal": "Make each gmod sync start a few git processes",
+        "brief": "Measured in ~/code/spikes/2026-11-27-gmod-pando-scale (RESULTS.md): one states(sync) starts 28 git processes, 17 of them for-each-ref, because lib/shared.mjs lists each shared ref family (proposal, adr-drafts/, runs/, requests/, resolved/) separately before and after the fetch in syncClaims, and git runs auto maintenance after every gmod fetch. That is ~0.7 s fixed per sync and dominates gmod's cost under load. List refs/gmod/ and refs/gmod-origin/ once each per sync (one for-each-ref, split in memory) and pass -c maintenance.auto=false on gmod's own fetches. Behaviour must not change: what is fetched, reconciled and published stays the same, and the existing shared-ref tests keep passing. Not in scope: leases, a coordination service, fetching less often.",
+        "files": [
+          "lib/shared.mjs",
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/sync-cost.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "one sync in a repository with an origin and records under every shared ref family starts at most 8 git processes",
+            "check": "sync-cost"
+          },
+          {
+            "text": "gmod's own fetches don't run git's auto maintenance",
+            "check": "sync-cost"
+          }
+        ],
+        "after": [
+          "foreign-subjects"
+        ]
+      },
+      {
+        "id": "sign-in-token-opt-in",
+        "phase": "sign-in-agents",
+        "goal": "Let a repository opt in to sign-in tokens for agents",
+        "brief": "Today a Claude sign-in token (sk-ant-oat…, from claude setup-token) as GMOD_AGENT_KEY is always refused: runAgent in lib/agent.mjs, ci/action.mjs, ci/gitlab.mjs and gmod ci secret (lib/ci.mjs setSecret). Add an opt-in: the action input allow-sign-in-token (action.yml, passed as GMOD_ALLOW_SIGN_IN_TOKEN) on GitHub and Gitea, the GMOD_ALLOW_SIGN_IN_TOKEN variable in the committed .gitlab-ci.yml on GitLab, and --allow-sign-in-token on gmod ci secret. With it, the agent gets the token as CLAUDE_CODE_OAUTH_TOKEN, never as ANTHROPIC_API_KEY, and the run's log says it ran on a sign-in token. Without it, everything is refused exactly as now. Document it in docs/agents.md and docs/setup.md, including the trade-offs (shared usage limits with the person, no per-run cost). Not here: gmod setup writing the input, budgets, the factory.",
+        "files": [
+          "lib/agent.mjs",
+          "lib/ci.mjs",
+          "ci/action.mjs",
+          "ci/gitlab.mjs",
+          "action.yml",
+          "bin/gmod.mjs",
+          "docs/agents.md",
+          "docs/setup.md"
+        ],
+        "tests": [
+          "test/sign-in-token.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "without the opt-in a sign-in token is refused as today by runAgent, the GitHub action, the GitLab job and gmod ci secret",
+            "check": "sign-in-token"
+          },
+          {
+            "text": "with the opt-in an agent runs with the token as CLAUDE_CODE_OAUTH_TOKEN and no ANTHROPIC_API_KEY, and its log says it ran on a sign-in token",
+            "check": "sign-in-token"
+          },
+          {
+            "text": "gmod ci secret GMOD_AGENT_KEY --allow-sign-in-token stores a sign-in token, and an API key still goes in as ANTHROPIC_API_KEY either way",
+            "check": "sign-in-token"
+          }
+        ]
+      },
+      {
+        "id": "release-1-10",
+        "phase": "release-1-10",
+        "goal": "Release gmod 1.10.0 with the sign-in token opt-in",
+        "brief": "Bump to 1.10.0 as 1.9.0 did: npm version 1.10.0 --no-git-tag-version, .claude-plugin/plugin.json, codex/plugin.json and codex/.codex-plugin/plugin.json by hand, test/release.test.mjs at 1.10.0, and a CHANGELOG.md 1.10.0 entry: agents in CI may run on a Claude sign-in token when the repository opts in (allow-sign-in-token input; GMOD_ALLOW_SIGN_IN_TOKEN in a committed .gitlab-ci.yml; gmod ci secret --allow-sign-in-token), passed as CLAUDE_CODE_OAUTH_TOKEN, per ADR 0004; refused as before otherwise. After landing: tag v1.10.0, publish the GitHub release, move the installed gmod.",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "codex/plugin.json",
+          "codex/.codex-plugin/plugin.json",
+          "CHANGELOG.md"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and all plugin manifests say 1.10.0, and CHANGELOG.md has a 1.10.0 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "ci-gmod-1-10-0",
+        "phase": "release-1-10",
+        "after": [
+          "release-1-10"
+        ],
+        "goal": "CI runs gmod 1.10.0",
+        "brief": "Change `uses: soundheart-studios/gmod@v1.8.1` to `@v1.10.0` in .github/workflows/gmod.yml, nothing else, after v1.10.0 is tagged. (CI skipped 1.9.0.)",
+        "files": [
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [],
+        "done_when": [
+          {
+            "text": "the gmod workflow uses soundheart-studios/gmod@v1.10.0",
+            "check": "ci-pin-1-10-0"
+          }
+        ]
+      },
+      {
+        "id": "cards-model",
+        "phase": "cards",
+        "goal": "Turn signals and jobs into cards with their actions",
+        "brief": "New pure module lib/cards.mjs (no imports beyond lib/signals.mjs, like signals it must stay importable by the mod's hook): cardsFrom(status, { project, forge }) returns { v: 1, cards } where status is core.status's record and forge is { kind: github|gitlab|gitea, web, owner, repo } or null. One card per signal, in signals order, then one per phase (or one for loose jobs). A card: { v, id (the signal's id, or phase:<id>), kind: proposal|adr|request|stuck|moved|phase, rev, tone: needs-you|working|done|waiting, title, summary, sections: [{ title?, lines: [{ text, mark: done|working|red|waiting|ready|add|change|drop|criterion }] }], links: [{ label, url }], actions: [...] }. An action is { id, label, style: primary|danger|null, confirm?: { title, text }, input?: { kind: note|option, label, required, options? }, decide?: { signal, action, rev } } for what gmod decide takes, or run: '<command>' for what it only advises (open, rebase). The labels are the pane's words (Approve, Ask for changes…, Reject, Accept, Answer…, New brief…, Set aside); approve, reject and accept carry a confirm; ask-changes, answer and rebrief carry an input (answer is kind option with the request's options when it has them). Actions are exactly the signal's actions: a card never offers what decide would refuse (no approve on a proposal that isn't ready). A proposal card lists its new and changed phases and jobs with their criteria and assumptions; a phase card lists its jobs with their stage in words (claimed, red, green, committed, pull request open, landed) and, given a forge, links: the job's branch and its pull requests (head gmod/<job>), and a landed job's commit from activity evidence. Without a forge there are no links. Not here: the CLI, any Slack or Block Kit shape.",
+        "files": [
+          "lib/cards.mjs"
+        ],
+        "tests": [
+          "test/cards.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "each signal kind becomes one card whose actions are exactly the signal's actions, each with its label, style, confirm or input, and the decide arguments it needs (signal, action, rev)",
+            "check": "cards"
+          },
+          {
+            "text": "a proposal card shows its new and changed phases, jobs, criteria and assumptions, and offers no approve while the proposal isn't ready",
+            "check": "cards"
+          },
+          {
+            "text": "a phase card lists its jobs with their stage in words, and with a GitHub, GitLab or Gitea forge links each job's branch and pull requests and a landed job's commit; without a forge it has no links",
+            "check": "cards"
+          }
+        ]
+      },
+      {
+        "id": "cards-cli",
+        "phase": "cards",
+        "after": [
+          "cards-model"
+        ],
+        "goal": "gmod cards prints the cards for any surface",
+        "brief": "Add gmod cards [--no-sync] [--json] to bin/gmod.mjs: core.status (synced unless --no-sync), the forge from ci.detectForge (null when there is none or it can't tell), then cardsFrom; --json prints { v, stamp, project, cards } with the same stamp state and signals carry, text prints each card's title, lines and actions in words. Add it to the help, to docs/commands.md, and to docs/surfaces.md as the contract's cards section: the card and action shapes, that surfaces draw cards and send their actions to gmod decide and never invent their own, and that cards are computed, never stored. Not here: Slack.",
+        "files": [
+          "bin/gmod.mjs",
+          "docs/commands.md",
+          "docs/surfaces.md"
+        ],
+        "tests": [
+          "test/cards-cli.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "gmod cards --json in a repository with a proposal and a red job prints the stamp, the proposal card with approve's decide arguments, the stuck card and the phase cards",
+            "check": "cards-cli"
+          },
+          {
+            "text": "with a GitHub origin the job lines link to github.com, and with a local origin there are no links",
+            "check": "cards-cli"
+          },
+          {
+            "text": "docs/surfaces.md documents gmod cards, its card and action shapes, and that surfaces send actions to gmod decide",
+            "check": "cards-cli"
+          }
+        ]
+      },
+      {
+        "id": "release-1-11",
+        "phase": "release-1-11",
+        "goal": "Release gmod 1.11.0 with gmod cards",
+        "brief": "Bump to 1.11.0 as 1.10.0 did: npm version 1.11.0 --no-git-tag-version, .claude-plugin/plugin.json, codex/plugin.json and codex/.codex-plugin/plugin.json by hand, test/release.test.mjs at 1.11.0, and a CHANGELOG.md 1.11.0 entry: gmod cards (--json), surface-neutral cards for what needs a person and each phase, with their actions as gmod decide arguments and links to branches, pull requests and commits. After landing: tag v1.11.0, publish the GitHub release, move the installed gmod.",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "codex/plugin.json",
+          "codex/.codex-plugin/plugin.json",
+          "CHANGELOG.md"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and all plugin manifests say 1.11.0, and CHANGELOG.md has a 1.11.0 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "ci-gmod-1-11-0",
+        "phase": "release-1-11",
+        "after": [
+          "release-1-11"
+        ],
+        "goal": "CI runs gmod 1.11.0",
+        "brief": "Change `uses: soundheart-studios/gmod@v1.10.0` to `@v1.11.0` in .github/workflows/gmod.yml, nothing else, after v1.11.0 is tagged.",
+        "files": [
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [],
+        "done_when": [
+          {
+            "text": "the gmod workflow uses soundheart-studios/gmod@v1.11.0",
+            "check": "ci-pin-1-11-0"
+          }
+        ]
+      },
+      {
+        "id": "override-on-label",
+        "phase": "rough-edges",
+        "goal": "The override label takes effect when it is added",
+        "brief": "Today a maintainer's gmod-override on a pull request whose review failed does nothing until a new commit: GitHub workflows written by gmod setup don't trigger on labeled (lib/setup.mjs writes pull_request types without it), a re-run replays the old event without the label, and on any new event ci/action.mjs skips a head another run already checked (gatedElsewhere). Make setup write labeled into the GitHub pull_request types, as the Gitea template already does, and in ci/action.mjs, when the pull request carries gmod-override and its head's latest review status is failure, don't skip it as already checked: run the gate and review again on that head so the override is read and recorded ('Overridden by a maintainer') and the pull request lands on green. Read labels from the pull request as the API has it now, not the event's copy. gmod's own .github/workflows/gmod.yml gains labeled too. Not here: GitLab (its pipeline re-runs on demand), changing what an override means.",
+        "files": [
+          "lib/setup.mjs",
+          "ci/action.mjs",
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [
+          "test/override-on-label.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a workflow written by gmod setup for GitHub triggers on labeled pull requests",
+            "check": "override-on-label"
+          },
+          {
+            "text": "with gmod-override on a pull request whose head already failed review, the action checks that head again instead of skipping it, and reads the labels from the pull request itself",
+            "check": "override-on-label"
+          },
+          {
+            "text": "without the label, or when the head's review didn't fail, an already-checked head is still skipped as today",
+            "check": "override-on-label"
+          }
+        ]
+      },
+      {
+        "id": "refused-push-words",
+        "phase": "rough-edges",
+        "goal": "A refused push says it was refused",
+        "brief": "lib/shared.mjs publish returns race whenever a push fails and origin still answers ls-remote, so a push origin refuses (no write access, a protected ref, a hook) reads as 'the proposal changed a moment ago: look at it again' in approve, reject and the other shared writes. Tell them apart: race only when origin's ref really moved from what we last saw; otherwise refused, with git's own reason. Surface it in core's messages (approve, reject, ask-changes, describe, ADR drafts) as 'origin refused the push of <ref>: <reason>', and leave everything local as it was before the attempt. Not here: retrying, credentials.",
+        "files": [
+          "lib/shared.mjs",
+          "lib/core.mjs",
+          "lib/adr.mjs"
+        ],
+        "tests": [
+          "test/refused-push-words.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "approving or rejecting a proposal when origin refuses the push says origin refused it, with git's reason, and leaves the proposal in place here and on origin",
+            "check": "refused-push-words"
+          },
+          {
+            "text": "when origin's ref really moved since it was read, it is still reported as changed",
+            "check": "refused-push-words"
+          }
+        ]
+      },
+      {
+        "id": "red-on-same-tests",
+        "phase": "rough-edges",
+        "goal": "A red only counts on the same tests as the green",
+        "brief": "An agent in keep recorded its red by editing an expected value in a test, running the check, then restoring it: the red then says nothing about the tests that landed. Record, with every check run, a hash of the job's test files (its tests globs); a green counts as after a red only when some red run had the same test hash. Otherwise check says the red was on other tests and to run it red on these (with the code put back), and commit is refused as when no red was seen. The gate's own proof is unchanged (it already puts the code back and keeps the tests). A job without test files keeps today's rule. Not here: the gate, the reviewer.",
+        "files": [
+          "lib/core.mjs"
+        ],
+        "tests": [
+          "test/red-on-same-tests.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "a red run on edited tests followed by a green on restored tests doesn't count: check says so and commit is refused",
+            "check": "red-on-same-tests"
+          },
+          {
+            "text": "a red and a green on the same tests, with only the code changed between them, still lets the job commit",
+            "check": "red-on-same-tests"
+          }
+        ],
+        "after": [
+          "refused-push-words"
+        ]
+      },
+      {
+        "id": "release-1-11-1",
+        "phase": "release-1-11-1",
+        "goal": "Release gmod 1.11.1 with the rough-edge fixes",
+        "brief": "Bump to 1.11.1 as 1.11.0 did: npm version 1.11.1 --no-git-tag-version, .claude-plugin/plugin.json, codex/plugin.json and codex/.codex-plugin/plugin.json by hand, test/release.test.mjs at 1.11.1, and a CHANGELOG.md 1.11.1 entry: gmod-override takes effect when added (workflows trigger on labeled; an already-checked head with a failed review is checked again), a refused push is reported as refused, and a red counts only on the same tests as the green. After landing: tag v1.11.1, publish the release, move the installed gmod.",
+        "files": [
+          "package.json",
+          "package-lock.json",
+          ".claude-plugin/plugin.json",
+          "codex/plugin.json",
+          "codex/.codex-plugin/plugin.json",
+          "CHANGELOG.md"
+        ],
+        "tests": [
+          "test/release.test.mjs"
+        ],
+        "done_when": [
+          {
+            "text": "package.json, package-lock.json and all plugin manifests say 1.11.1, and CHANGELOG.md has a 1.11.1 entry",
+            "check": "release"
+          }
+        ]
+      },
+      {
+        "id": "ci-gmod-1-11-1",
+        "phase": "release-1-11-1",
+        "after": [
+          "release-1-11-1"
+        ],
+        "goal": "CI runs gmod 1.11.1",
+        "brief": "Change `uses: soundheart-studios/gmod@v1.11.0` to `@v1.11.1` in .github/workflows/gmod.yml, nothing else, after v1.11.1 is tagged.",
+        "files": [
+          ".github/workflows/gmod.yml"
+        ],
+        "tests": [],
+        "done_when": [
+          {
+            "text": "the gmod workflow uses soundheart-studios/gmod@v1.11.1",
+            "check": "ci-pin-1-11-1"
+          }
+        ]
+      }
+    ],
+    "phases": [
+      {
+        "id": "fixes",
+        "title": "Fixes",
+        "outcome": "Setting up and running gmod on GitHub works without hand edits or a person approving each run."
+      },
+      {
+        "id": "contract",
+        "title": "Contract for faces",
+        "outcome": "A face like Skiff can read gmod's version, state and signals as JSON, without the pane.",
+        "after": [
+          "fixes"
+        ]
+      },
+      {
+        "id": "managed",
+        "title": "Managed mode",
+        "outcome": "A repository can opt into managed features (for faces like Skiff) with one switch; without it, gmod behaves exactly as before.",
+        "after": [
+          "contract"
+        ]
+      },
+      {
+        "id": "managed-guard",
+        "title": "Managed guard",
+        "outcome": "Only a person can switch managed mode, and the switch's own pull request lands through the gate.",
+        "after": [
+          "managed"
+        ]
+      },
+      {
+        "id": "upkeep",
+        "title": "Upkeep",
+        "outcome": "CI runs gmod 1.6.0, and gmod's hook refuses only real decisions, not commands that mention them.",
+        "after": [
+          "managed-guard"
+        ]
+      },
+      {
+        "id": "surfaces",
+        "title": "Surfaces contract",
+        "outcome": "Every surface (pane, CLI, CI, Skiff, Linear, other agents) can watch one stamp, see the same shared proposals, drafts and red jobs under the same signal ids, and decide through gmod decide.",
+        "after": [
+          "upkeep"
+        ]
+      },
+      {
+        "id": "release-1-7",
+        "title": "Release 1.7",
+        "outcome": "gmod 1.7.0 is released once, with the whole contract, and this repository's CI runs it.",
+        "after": [
+          "surfaces"
+        ]
+      },
+      {
+        "id": "follow-ups",
+        "title": "1.7 follow-ups",
+        "outcome": "Small fixes to 1.7 from real use: pane decisions say they came from the pane, tests pass with signing on, the hook refuses commands not text, a stale mod says to restart, and a released branch frees the next claim.",
+        "after": [
+          "surfaces"
+        ]
+      },
+      {
+        "id": "release-1-7-1",
+        "title": "Release 1.7.1",
+        "outcome": "gmod 1.7.1 is released with the five follow-up fixes, and CI runs it.",
+        "after": [
+          "follow-ups"
+        ]
+      },
+      {
+        "id": "landed-proposal",
+        "title": "Landed proposals",
+        "outcome": "An approved proposal never comes back as a stale \"no changes\" card, and 1.7.2 ships the fix.",
+        "after": [
+          "release-1-7-1"
+        ]
+      },
+      {
+        "id": "asks",
+        "title": "Requests and decisions",
+        "outcome": "An agent can ask the person a question and get the answer back, and the person can resolve or re-brief a stuck job, from the pane, the CLI or Skiff.",
+        "after": [
+          "landed-proposal"
+        ]
+      },
+      {
+        "id": "govern",
+        "title": "Setup and doctor",
+        "outcome": "A person's surface like Skiff can set a repository up in one call and read back exactly what is set up, as JSON.",
+        "after": [
+          "landed-proposal"
+        ]
+      },
+      {
+        "id": "release-1-8",
+        "title": "Release 1.8",
+        "outcome": "gmod 1.8.0 is released with requests, resolve, re-brief, setup --json and doctor --json, Skiff has fixtures for each, and CI runs it.",
+        "after": [
+          "asks",
+          "govern"
+        ]
+      },
+      {
+        "id": "lean-status",
+        "title": "Lean status",
+        "outcome": "An agent's mcp__gmod__status returns what it needs to work (its claim and the open jobs) in a few thousand tokens, however long the plan's history grows.",
+        "after": [
+          "release-1-8"
+        ]
+      },
+      {
+        "id": "host-neutral",
+        "title": "Host-neutral core",
+        "outcome": "gmod's shell rules, its agent tools and a text view of the plan work without Claude Code.",
+        "after": [
+          "lean-status"
+        ]
+      },
+      {
+        "id": "codex",
+        "title": "Codex works jobs",
+        "outcome": "An agent in OpenAI Codex does a gmod job with the same tools and the same refusals as one in Claude Code.",
+        "after": [
+          "host-neutral"
+        ]
+      },
+      {
+        "id": "codex-person",
+        "title": "Deciding beside Codex",
+        "outcome": "A person using Codex reads the plan, its phases and proposals as text and decides in a terminal of their own, and gmod 1.9.0 ships it.",
+        "after": [
+          "codex"
+        ]
+      },
+      {
+        "id": "gate-truth",
+        "title": "A truer gate",
+        "outcome": "The gate and the review hold what they claim: no job is finished by another's pull request, every check is proven, and the verdict is computed in code.",
+        "after": [
+          "rough-edges"
+        ]
+      },
+      {
+        "id": "trust-split",
+        "title": "Verifier apart from worker",
+        "outcome": "Code under test and agents in CI never hold the credentials that report the checks or land the work.",
+        "after": [
+          "gate-truth"
+        ]
+      },
+      {
+        "id": "person-proof",
+        "title": "Provably a person",
+        "outcome": "A plan, decision or CI change lands only when signed by a key the repository's owners listed, and a job can be marked to wait for a person.",
+        "after": [
+          "trust-split"
+        ]
+      },
+      {
+        "id": "lean-sync",
+        "title": "Lean sync",
+        "outcome": "A gmod sync costs a handful of git processes, however many shared refs a repository holds.",
+        "after": [
+          "rough-edges"
+        ]
+      },
+      {
+        "id": "sign-in-agents",
+        "title": "Agents on a subscription",
+        "outcome": "A repository can choose, in its committed CI settings, to let agents in CI run on a Claude sign-in token; without that choice it is refused as today."
+      },
+      {
+        "id": "release-1-10",
+        "title": "Release 1.10",
+        "outcome": "gmod 1.10.0 is released with the sign-in token opt-in for agents in CI, and gmod's own CI runs it.",
+        "after": [
+          "sign-in-agents"
+        ]
+      },
+      {
+        "id": "cards",
+        "title": "Cards for surfaces",
+        "outcome": "Any surface (Slack, Skiff, Linear) can draw what needs a person and how each job stands, with the buttons and links to act on it, from gmod cards --json alone."
+      },
+      {
+        "id": "release-1-11",
+        "title": "Release 1.11",
+        "outcome": "gmod 1.11.0 is released with gmod cards, and gmod's own CI runs it.",
+        "after": [
+          "cards"
+        ]
+      },
+      {
+        "id": "rough-edges",
+        "title": "Rough edges",
+        "outcome": "A maintainer's gmod-override takes effect when the label is added, a refused push is reported as refused, and a red only counts when it ran on the same tests as the green."
+      },
+      {
+        "id": "release-1-11-1",
+        "title": "Release 1.11.1",
+        "outcome": "gmod 1.11.1 is released with these fixes, and gmod's own CI runs it.",
+        "after": [
+          "rough-edges"
+        ]
+      },
+      {
+        "id": "app-pushes",
+        "title": "App pushes count",
+        "outcome": "When gmod works as its GitHub App, git pushes go out as the App, so updated branches and landings start workflows; gmod 1.11.2 ships it.",
+        "after": [
+          "release-1-11-1"
+        ]
+      }
+    ]
+  }
+}
