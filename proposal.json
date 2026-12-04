@@ -2782,14 +2782,6 @@
         "after": [
           "rough-edges"
         ]
-      },
-      {
-        "id": "app-pushes",
-        "title": "App pushes count",
-        "outcome": "When gmod works as its GitHub App, git pushes go out as the App, so updated branches and landings start workflows; gmod 1.11.2 ships it.",
-        "after": [
-          "release-1-11-1"
-        ]
       }
     ]
   },
@@ -2801,6 +2793,7 @@
   ],
   "reasons": {
     "release-1-11-2": "No bug: the App's pushes do start runs; GitHub created them ~8 minutes late.",
-    "app-git-credentials": "No bug: the App's push of 19b057c started runs as gmod-soundheart-studios[bot]; GitHub was just slow to create them."
+    "app-git-credentials": "No bug: the App's push of 19b057c started runs as gmod-soundheart-studios[bot]; GitHub was just slow to create them.",
+    "phase:app-pushes": "Its jobs were dropped: the diagnosis was wrong."
   }
 }
