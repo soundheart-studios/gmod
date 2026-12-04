@@ -2840,5 +2840,11 @@
         ]
       }
     ]
-  }
+  },
+  "summary": "When gmod works as its GitHub App, its pushes really go out as the App, so keep's CI runs after updates and landings.",
+  "assumptions": [
+    "the fix is in gmod's action, not in each repository's workflow",
+    "checkout's own credentials stay for runs without an App",
+    "ship it at once as 1.11.2"
+  ]
 }
